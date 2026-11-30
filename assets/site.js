@@ -15,7 +15,7 @@ if('IntersectionObserver' in window){
   new IntersectionObserver(function(e){vis.contact=e[0].isIntersecting;upd()},{threshold:.25}).observe(contact);
 }else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
 function linkInfo(a){var sec=a.closest('[id]'),h=a.querySelector('h3,h4,small');return{link_location:sec?sec.id:'page',link_label:a.getAttribute('data-label')||(h?h.textContent:a.textContent.trim().replace(/\s+/g,' '))}}
-function track(name,data){if(typeof gtag=='function')gtag('event',name,data)}
+function track(name,data){window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},data))}
 document.addEventListener('click',function(e){
   var a=e.target.closest('a[href*="wa.me"],a[href^="tel:"]');if(!a)return;
   track(a.href.indexOf('wa.me')>-1?'whatsapp_click':'call_click',linkInfo(a));

@@ -181,11 +181,11 @@ def shell(*, title, desc, url, img, w, h, lds, wa, main, og_type='website'):
 <meta name="geo.placename" content="Tirupur">
 <meta name="geo.position" content="11.1085;77.3411">
 <meta name="ICBM" content="11.1085, 77.3411">
-<link rel="icon" href="/favicon-32.png?v=6" type="image/png" sizes="32x32">
-<link rel="icon" href="/favicon-48.png?v=6" type="image/png" sizes="48x48">
-<link rel="icon" href="/favicon-96.png?v=6" type="image/png" sizes="96x96">
-<link rel="icon" href="/favicon-192.png?v=6" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
+<link rel="icon" href="/favicon-32.png?v=7" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-48.png?v=7" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-96.png?v=7" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192.png?v=7" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="{og_type}">
@@ -716,7 +716,7 @@ if '--sitemap' in sys.argv:
     today = datetime.date.today().isoformat()
     pages = sorted(set(os.path.relpath(p, ROOT).replace(os.sep, '/')
                        for p in glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=True)
-                       if 'tools' not in os.path.relpath(p, ROOT).split(os.sep)))
+                       if not {'tools', 'order-demo'}.intersection(os.path.relpath(p, ROOT).split(os.sep))))
     locs = [SITE + '/' + ('' if p == 'index.html' else p[:-len('index.html')]) for p in pages]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in locs) + '</urlset>\n'
