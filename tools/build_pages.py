@@ -130,7 +130,7 @@ PROMO = '''<a class="promo rv" href="/biryani-delivery-tirupur/">
       <div class="promo-art" aria-hidden="true"><span class="promo-badge"><span><b>7</b>biryani spots</span></span><img src="/assets/rider-food.webp" width="373" height="543" alt="" loading="lazy"></div>
     </a>'''
 CSS_V = 'v=11'
-JS_V = 'v=5'
+JS_V = 'v=6'
 
 AREAS = ['Avinashi Road', 'Palladam Road', 'Kangeyam Road', 'Dharapuram Road', 'P.N. Road', 'Kumar Nagar',
          'Anupparpalayam', '15 Velampalayam', 'Veerapandi', 'Nallur', 'Rayapuram', 'Mannarai',
@@ -148,7 +148,8 @@ TA = {
 SPELL = {  # other ways people spell / search the same restaurant
     'Hotel Sri Surya': ['Hotel Surya', 'Hotel Sir Surya', 'Sri Surya Hotel'],
     'Sasi Briyani Hotel': ['Sasi Biryani Hotel'],
-    'Dindigul Sri Alagappa Briyani': ['Dindigul Sri Alagappa Biryani'],
+    'Dindigul Sri Alagappa Briyani': ['Dindigul Sri Alagappa Biryani', 'Dindigul Alagappa Biryani', 'Sri Alagappa Biryani', 'Alagappa Biryani', 'Alagappa Briyani', 'Alagappa Biryani delivery in Tirupur', 'Alagappa Biryani online order', 'திண்டுக்கல் ஸ்ரீ அழகப்பா பிரியாணி'],
+    'Sandwich 99': ['Sandwich99', 'Sandwich 99 Tiruppur', 'Sandwich delivery in Tirupur', 'Sandwich 99 online order'],
     'Padayappa Chettinad Hotel': ['Padayappa Hotel'],
 }
 def areas_section(what, ta):
@@ -468,7 +469,7 @@ open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n').write(b
 print('wrote', POST['path'])
 
 # ---------- restaurant pages ----------
-ALSO = {'Sasi Briyani Hotel': 'Sasi Biryani Hotel'}  # common alternate spelling people search
+ALSO = {'Sasi Briyani Hotel': 'Sasi Biryani Hotel', 'Dindigul Sri Alagappa Briyani': 'Dindigul Sri Alagappa Biryani'}  # common alternate spelling people search
 
 def pcard(x, indent='      '):
     return (f'''{indent}<li class="pcard"><a class="p-link" href="/restaurants/{x['slug']}/"><img src="{x['img']}" width="480" height="360" alt="{x['name']}, Tirupur" loading="lazy"><h4>{x['name']}</h4></a>'''
@@ -498,7 +499,14 @@ INFO = {
     'Junior Kuppanna': dict(style='biryani and non-veg meals', area='College Road', where='College Road and Palladam-Mangalam Road',
         dishes=['Mutton Biryani', 'Vazha Ilai Chicken Biryani', 'Non-Veg Meals', 'Chicken Pallipalayam', 'Mutton Chukka', 'Japan Chicken', 'Attukal Soup']),
     'Dindigul Sri Alagappa Briyani': dict(style='biryani and chicken starters', area='Velampalayam', where='Velampalayam, P.N. Road',
-        dishes=['Mutton Biryani', 'Chicken Biryani', 'Chicken 777', 'Chicken Lollipop', 'Chettinadu Chicken', 'Elaneer Payasam']),
+        dishes=['Mutton Biryani', 'Chicken Biryani', 'Chicken 777', 'Chicken Lollipop', 'Chettinadu Chicken', 'Elaneer Payasam'],
+        seo_title='Alagappa Biryani Delivery in Tirupur: Order Online | Groods',
+        seo_desc='Order Dindigul Sri Alagappa Biryani / Briyani online in Tirupur: Mutton Biryani, Chicken Biryani, Chicken 777. Home delivery from Velampalayam. WhatsApp 90921 62170.',
+        also_line='Also searched as: Alagappa biryani delivery in Tirupur, Dindigul Alagappa biryani, Alagappa briyani online order, biryani delivery near me.',
+        extra_faq=[('Can I order Alagappa biryani online in Tirupur?', 'Yes. Dindigul Sri Alagappa Briyani (also written Alagappa Biryani) can be ordered online through Groods on WhatsApp. Tap the order button, tell us the dishes and your address, and we confirm the price before pickup.'),
+                   ('Is there Alagappa biryani delivery near me in Tirupur?', 'Groods delivers Dindigul Sri Alagappa Briyani to homes and offices across Tirupur. Message us your area on WhatsApp and we will confirm delivery to you.')],
+        ta='திண்டுக்கல் ஸ்ரீ அழகப்பா பிரியாணி (Dindigul Sri Alagappa Biryani) திருப்பூர் முழுவதும் வீட்டிற்கே டெலிவரி. மட்டன் பிரியாணி, சிக்கன் பிரியாணி, சிக்கன் 777 ஆர்டர் செய்யுங்கள்.',
+        see_also=('/biryani-delivery-tirupur/', 'biryani delivery in Tirupur')),
     'Udumalai Mess': dict(style='non-veg meals and fry dishes', area='Odakkadu', where='Stanes Road, Odakkadu',
         dishes=['Non-Veg Meals', 'Mutton Fry', 'Mutton Thokku', 'Fish Fry', 'Hot Pepper Chicken', 'Chilli Chicken']),
     'The Biryani Theory': dict(style='biryani', area='Vasantham Nagar', where='Vasantham Nagar',
@@ -507,12 +515,17 @@ INFO = {
         dishes=['Grilled Chicken 20-20', 'Pepper Grill Chicken', 'Lemon Chicken Shawarma', 'Kerala Chicken Biryani', 'Kerala Mutton Biryani', 'Chicken Pollichathu', 'Prawns Tawa Fry']),
     'Padayappa Chettinad Hotel': dict(style='Chettinad-style non-veg dishes', area='Valipalayam', where='Valipalayam',
         dishes=['Padayappa Special Chicken', 'Mutton Sukka', 'Chicken Curry Dosa', 'Ghee Parotta', 'Egg Kudal', 'Non-Veg Meals']),
-    'Sandwich 99': dict(order_links=True, seo_title='Sandwich 99 Tirupur: Sandwich, Pasta & Shake Delivery | Groods',
-        seo_desc='Order Sandwich 99 (Rathinasabapathy Puram) in Tirupur: Chicken Peri Peri Sandwich, Paneer Sandwich, Alfredo Pasta, KitKat Shake. WhatsApp 90921 62170.',
+    'Sandwich 99': dict(order_links=True, seo_title='Sandwich Delivery in Tirupur: Order Sandwich 99 | Groods',
+        seo_desc='Sandwich delivery in Tirupur: order Sandwich 99 online (Rathinasabapathy Puram). Peri Peri Sandwich, Paneer Sandwich, Alfredo Pasta, KitKat Shake. WhatsApp 90921 62170.',
+        also_line='Also searched as: sandwich delivery in Tirupur, Sandwich 99 online order, sandwich delivery near me.',
         extra_faq=[('Can I order a sandwich, pasta and a shake together from Sandwich 99?', 'Yes. Put everything you want in one WhatsApp message, for example a Chicken Peri Peri Sandwich, Chicken Alfredo Pasta and a KitKat Shake, and we pick it all up in one trip.'),
+                   ('Can I order sandwiches online in Tirupur?', 'Yes. Order Sandwich 99 online through Groods on WhatsApp: tap the order button, tell us the sandwich, pasta or shake you want and your address, and we confirm the price before pickup.'),
+                   ('Is there sandwich delivery near me in Tirupur?', 'Groods delivers Sandwich 99 to homes and offices across Tirupur. Message us your area on WhatsApp and we will confirm delivery to you.'),
                    ('Does Sandwich 99 have paneer or egg sandwiches?', 'Paneer Sandwich, Boiled Egg Masala Sandwich and Sweet Corn Chips Sandwich are among its popular items. Message us on WhatsApp and we will confirm what is available today.')],
         style='sandwiches, pasta and shakes', area='Rathinasabapathy Puram', where='Rathinasabapathy Puram, Court Street',
-        dishes=['Chicken Peri Peri Sandwich', 'Boiled Egg Masala Sandwich', 'Sweet Corn Chips Sandwich', 'Paneer Sandwich', 'Chicken Alfredo Pasta', 'KitKat Shake']),
+        dishes=['Chicken Peri Peri Sandwich', 'Boiled Egg Masala Sandwich', 'Sweet Corn Chips Sandwich', 'Paneer Sandwich', 'Chicken Alfredo Pasta', 'KitKat Shake'],
+        ta='சாண்ட்விச் 99 (Sandwich 99) திருப்பூர் முழுவதும் வீட்டிற்கே டெலிவரி. சாண்ட்விச், பாஸ்தா, ஷேக் ஆர்டர் செய்யுங்கள்.',
+        see_also=('/food-delivery-tirupur/', 'sandwich and snack delivery in Tirupur')),
     'Qasr Laban': dict(style='desserts and Arabic dishes', area='Padmavathi Puram', where='SAP Theatre Junction, Padmavathi Puram',
         dishes=['Pistachio Nutella Salankatia', 'Cheese Bomb', 'Kabsa', 'Pistachio Qashtuta', 'Kinder Heba Cake', 'Pistachio Koushri']),
 }
@@ -544,6 +557,7 @@ def rest_page(r):
     lds = [
       {"@context":"https://schema.org","@type":"Service","name":f"{n} home delivery in Tirupur","serviceType":"Food delivery",**({"alternateName":SPELL[n]} if n in SPELL else {}),
        "description":f"Home delivery of food from {n} in Tirupur by Groods.","url":url,"areaServed":CITY,
+       "potentialAction":{"@type":"OrderAction","target":{"@type":"EntryPoint","urlTemplate":wa,"actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]},"deliveryMethod":"http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"},
        "provider":{"@type":"LocalBusiness","@id":f"{SITE}/#business","name":"Groods","telephone":"+919092162170","url":f"{SITE}/"}},
       crumb_ld(trail), faq_ld(faq)]
     main = f'''<section class="hero">
@@ -572,6 +586,9 @@ def rest_page(r):
       <h2>Order {n} without leaving home</h2>
       <p>{n} is one of Groods’ partner restaurants in Tirupur{(' and serves ' + inf['style']) if inf else ''}. {('Based in ' + inf['where'] + ', Tirupur.') if inf else ''} You don’t need an app or an account: just send us your order on WhatsApp or call us, and our rider brings it to your home or office.</p>
       {('<h3>Popular orders from ' + n + '</h3><ul style="margin:8px 0 16px;padding-left:20px;list-style:disc">' + ''.join(dish_li(n, d, inf) for d in inf['dishes']) + '</ul>') if inf else ''}
+      {('<p>' + inf['also_line'] + '</p>') if inf and inf.get('also_line') else ''}
+      {('<p lang="ta">' + inf['ta'] + ' ' + CALL_TA + '</p>') if inf and inf.get('ta') else ''}
+      {('<p>More like this: ' + '<a class="inline" href="' + inf['see_also'][0] + '">' + inf['see_also'][1] + '</a>.</p>') if inf and inf.get('see_also') else ''}
       <p>Want something from another restaurant too? Add it to the same message. See all <a class="inline" href="/restaurants/">restaurants that deliver in Tirupur</a> or read about our <a class="inline" href="/food-delivery-tirupur/">food delivery in Tirupur</a>.</p>
     </div>
     <div class="svc-box rv">
@@ -719,6 +736,14 @@ if '--sitemap' in sys.argv:
                        if not {'tools', 'order-demo'}.intersection(os.path.relpath(p, ROOT).split(os.sep))))
     locs = [SITE + '/' + ('' if p == 'index.html' else p[:-len('index.html')]) for p in pages]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    xml += ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in locs) + '</urlset>\n'
+    import subprocess
+    def lastmod(p):
+        # today if the file has uncommitted changes, else the date of its last commit
+        try:
+            if subprocess.run(['git', 'status', '--porcelain', '--', p], cwd=ROOT, capture_output=True, text=True).stdout.strip(): return today
+            d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', p], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            return d or today
+        except Exception: return today
+    xml += ''.join(f'  <url><loc>{u}</loc><lastmod>{lastmod(p)}</lastmod></url>\n' for u, p in zip(locs, pages)) + '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(xml)
     print('sitemap', len(locs), 'urls')
