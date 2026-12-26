@@ -1,0 +1,76 @@
+{
+  "menu": {
+    "Chicken starters": [
+      ["Chicken Dynamite", "Our first pick with Arisi Paruppu Sadam. Alternate a bite of the saucy chicken with a spoonful of rice."],
+      ["Japan Chicken", "Also listed as Chicken Japan. Choose it for a creamy contrast to Hot Pepper Chicken."],
+      ["Chicken Ghee Podi", "A coating of spiced podi with the richness of ghee."],
+      ["Chicken Hot Pepper", "A pepper-led starter to go with biryani or curd rice."],
+      ["Chicken Thara", "Try Thara alongside Japan Chicken when you’re sharing starters."],
+      ["Chicken Pallipalayam", "A Kongu favourite with the bite of dried chilli and coconut."],
+      ["Ghee Roast Chicken", "A rich roast to pair with plain rice or a soft dosa."],
+      ["Chicken Pichupota Kari", "Shredded chicken that’s easy to scoop up with parotta."],
+      ["Chicken Sivakasi", "Try the chicken version alongside Mushroom Sivakasi for a mixed table."],
+      ["Chicken Velayudhampalayam", "Another local pick for anyone working their way through the chicken starters."]
+    ],
+    "Rice and biryani": [
+      ["Arisi Paruppu Sadam", "Rice and lentils cooked together, Kongu style. You might know it as Arisiyum Paruppum."],
+      ["Chicken Rice", "A simple choice for an office lunch. Add a starter to share."],
+      ["Mutton Masala Rice", "Choose this when you want the rice and spiced mutton together in one dish."],
+      ["Seeraga Samba Chicken Biryani", "Fragrant small-grain rice with chicken. Try it with a peppery side."],
+      ["Ambur Chicken Biryani", "The Ambur-style option on the College Road menu."],
+      ["Special Curd Rice", "A cooling base for the stronger flavours of Mutton Chukka."],
+      ["Ghee Rice", "Butter-soft rice with the aroma of ghee. Pair it with Mushroom Pallipalayam Gravy."]
+    ],
+    "Vegetarian favourites": [
+      ["Paneer Butter Gravy", "A creamy paneer gravy for tearing and dipping garlic roti."],
+      ["Mushroom Pallipalayam Gravy", "A mushroom take on Pallipalayam flavours, especially good with ghee rice."],
+      ["Paneer Dynamite", "The paneer choice in the Dynamite range. Try it with Arisi Paruppu Sadam."],
+      ["Paneer Japan", "For the creamy Japan-style starter with paneer."],
+      ["Paneer Tikka", "A grilled starter to share while the rotis and gravies go around."],
+      ["Baby Corn Chettinad Gravy", "Baby corn in a spiced gravy to go with rice or roti."],
+      ["Mushroom Sivakasi", "A mushroom starter for the table alongside paneer or dosa."],
+      ["Paneer Masala Dosa", "A savoury paneer filling folded into dosa."]
+    ],
+    "Gravies, breads and dinner": [
+      ["Four Monkeys Special Chicken Gravy", "Look for 4M Special Chicken Gravy on the menu. Try it with Nool Parotta."],
+      ["Butter Chicken Gravy", "A creamy gravy for sharing with rotis and a tandoori starter."],
+      ["Mutton Chukka", "A dry mutton side to eat with small spoonfuls of curd rice."],
+      ["Butter Garlic Roti", "Garlic and butter on warm roti. Order it alongside a paneer or chicken gravy."],
+      ["Nool Parotta", "Pull apart the fine, thread-like layers and soak them in gravy."],
+      ["Chicken Kari Dosa", "A filling dinner choice that brings chicken and dosa together."],
+      ["Tandoori Chicken", "A grilled chicken option for a family meal with breads and gravies."]
+    ],
+    "Desserts": [
+      ["Elaneer Payasam", "Tender coconut payasam, our pick after a spicy main course."],
+      ["Chocolate Brownie", "A chocolate finish to share after dinner."],
+      ["Chocolate Brownie with Ice Cream", "Ask Groods to check whether the ice cream option is available for your delivery."]
+    ]
+  },
+  "pairings": [
+    ["First time at Four Monkeys", "Arisi Paruppu Sadam with Chicken Dynamite"],
+    ["Kongu lunch", "Arisi Paruppu Sadam with Chicken Pallipalayam"],
+    ["Starters to share", "Japan Chicken and Chicken Ghee Podi"],
+    ["Vegetarian lunch", "Mushroom Pallipalayam Gravy with Ghee Rice"],
+    ["Vegetarian dinner", "Paneer Butter Gravy with Butter Garlic Roti"],
+    ["Biryani and a side", "Seeraga Samba Chicken Biryani with Chicken Hot Pepper"],
+    ["Parotta night", "Nool Parotta with Four Monkeys Special Chicken Gravy"],
+    ["Family dinner", "Tandoori Chicken, Butter Chicken Gravy and rotis"],
+    ["Something comforting", "Special Curd Rice with Mutton Chukka"],
+    ["A sweet finish", "Chicken Dynamite followed by Elaneer Payasam"]
+  ],
+  "faq": [
+    ["How do I order Four Monkeys online in Tirupur?", "Tap Order on WhatsApp or call Groods on 90 921 621 70. Tell us your order and delivery location. We’ll confirm availability and the full total before we pick up your food."],
+    ["Which Four Monkeys branch does Groods pick up from?", "This page is for Four Monkeys Dine In at Prime Plaza on College Road in Tiruppur. If you have a different branch in mind, mention it when you message Groods."],
+    ["What is Four Monkeys known for?", "Try the Kongu rice and lentil dish Arisi Paruppu Sadam with Chicken Dynamite, or share a plate of Japan Chicken. Elaneer Payasam is our pick for dessert."],
+    ["Which chicken starters should I try first?", "For a saucy starter to eat with rice, try Dynamite Chicken. For a creamy option, ask for Japan Chicken. If you prefer a spice coating, choose Chicken Ghee Podi or Chicken Hot Pepper."],
+    ["Can I order Japan Chicken and Dynamite Chicken together?", "Yes. Include both in the same message. Chicken Japan and Chicken Dynamite are the names you may see on the menu."],
+    ["What goes well with Arisi Paruppu Sadam?", "Try Chicken Pallipalayam for a Kongu-style lunch. For a vegetarian pairing, ask for Paneer Dynamite or Mushroom Sivakasi."],
+    ["What vegetarian dishes can I order from Four Monkeys?", "Choose from starters such as Paneer Japan and Paneer Tikka, or make a meal of Paneer Butter Gravy with garlic roti. Ask us to check ingredients with the kitchen if you have dietary requirements."],
+    ["Which biryanis are on the College Road menu?", "Ambur Chicken Biryani and Seeraga Samba Chicken Biryani are two options. Groods will check which is available when you order."],
+    ["Can I get just Elaneer Payasam delivered?", "You can request a dessert-only order on WhatsApp. Groods will check availability at Four Monkeys and confirm delivery to your area."],
+    ["What should I order for a family dinner?", "Start with Paneer Tikka and Tandoori Chicken to share. Add a gravy with rotis or Nool Parotta, then finish with tender coconut payasam."],
+    ["Can you deliver to my office in Tirupur?", "Send your office location, preferred lunch time and the dishes for your team in one message. We’ll confirm coverage and timing with you."],
+    ["When can I order from Four Monkeys?", "Groods delivers daily from 11 am to 3:30 pm and 6 pm to 10 pm. Pickup depends on the College Road kitchen’s opening hours and what’s available at the time."],
+    ["How do I check today’s menu and order total?", "Ask Groods on WhatsApp about any dish, including items outside these highlights. We’ll check with the restaurant and share the total including delivery for you to confirm before pickup."]
+  ]
+}

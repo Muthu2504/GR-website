@@ -119,16 +119,7 @@ for gm in re.finditer(r'<h3 class="p-title">([^<]+)</h3>\s*<ul class="p-grid">(.
 PARTNERS = [(r['wa'], r['name']) for r in REST]
 PARTNER_URL = {r['name']: r['wa'] for r in REST}
 PAGE_URL = {r['name']: f"/restaurants/{r['slug']}/" for r in REST}
-PROMO = '''<a class="promo rv" href="/biryani-delivery-tirupur/">
-      <div>
-        <span class="promo-tag"><i></i>New food guide</span>
-        <h3>Craving biryani tonight?</h3>
-        <p>7 biryani spots in Tirupur you can order from on WhatsApp, delivered hot to your door.</p>
-        <p class="names">Hotel Sri Surya · Chettiar Kadai · Sasi Briyani · Dindigul Sri Alagappa · The Biryani Theory · Junior Kuppanna · Padayappa</p>
-        <span class="promo-cta">See the biryani list <svg><use href="#i-arrow"/></svg></span>
-      </div>
-      <div class="promo-art" aria-hidden="true"><span class="promo-badge"><span><b>7</b>biryani spots</span></span><img src="/assets/rider-food.webp" width="373" height="543" alt="" loading="lazy"></div>
-    </a>'''
+PROMO = block('<a class="promo rv" href="/biryani-delivery-tirupur/">', '</a>').replace('src="assets/', 'src="/assets/')
 CSS_V = 'v=11'
 JS_V = 'v=6'
 
@@ -146,10 +137,11 @@ TA = {
 }
 
 SPELL = {  # other ways people spell / search the same restaurant
-    'Hotel Sri Surya': ['Hotel Surya', 'Hotel Sir Surya', 'Sri Surya Hotel'],
+    'Four Monkeys': ['4 Monkeys', 'Four Monkeys Dine In', 'FourMonkeys', 'ஃபோர் மங்கீஸ்'],
+    'Hotel Sri Surya': ['Hotel Surya', 'Sri Surya Hotel', 'Surya Hotel', 'Hotel Sree Surya', 'ஸ்ரீ சூர்யா ஹோட்டல்', 'Hotel Sir Surya'],
     'Sasi Briyani Hotel': ['Sasi Biryani Hotel'],
     'Dindigul Sri Alagappa Briyani': ['Dindigul Sri Alagappa Biryani', 'Dindigul Alagappa Biryani', 'Sri Alagappa Biryani', 'Alagappa Biryani', 'Alagappa Briyani', 'Alagappa Biryani delivery in Tirupur', 'Alagappa Biryani online order', 'திண்டுக்கல் ஸ்ரீ அழகப்பா பிரியாணி'],
-    'Sandwich 99': ['Sandwich99', 'Sandwich 99 Tiruppur', 'Sandwich delivery in Tirupur', 'Sandwich 99 online order'],
+    'Sandwich 99': ['Sandwich99', 'Sandwich-99', 'சாண்ட்விச் 99'],
     'Padayappa Chettinad Hotel': ['Padayappa Hotel'],
 }
 def areas_section(what, ta):
@@ -167,7 +159,21 @@ def areas_section(what, ta):
   </div>
 </section>'''
 
-def shell(*, title, desc, url, img, w, h, lds, wa, main, og_type='website'):
+def shell(*, title, desc, url, img, w, h, lds, wa, main, og_type='website', social_title=None, order_context=False, styles='', nav_links=None, social_image_alt=None, social_desc=None):
+    nav_links = nav_links or [('/#what','What we do'),('/#how','How to order'),('/#reviews','Reviews'),
+                              ('/#about','About us'),('/#faq','FAQ'),('#contact','Contact')]
+    nav = ''.join(f'<a href="{html.escape(href)}">{html.escape(label)}</a>' for href, label in nav_links)
+    social_title = html.escape(social_title or title)
+    social_desc = html.escape(social_desc or desc)
+    image_meta = ''
+    if social_image_alt:
+        alt = html.escape(social_image_alt)
+        image_meta = f'\n<meta property="og:image:alt" content="{alt}">\n<meta name="twitter:image:alt" content="{alt}">'
+    contact, bar = CONTACT, BAR
+    if order_context:
+        default_order = WA + quote('Hi Groods, I would like to place an order.')
+        contact = contact.replace(default_order, wa)
+        bar = bar.replace(default_order, wa)
     title = html.escape(title); desc = html.escape(desc)
     lds = '\n'.join(f'<script type="application/ld+json">\n{json.dumps(x, ensure_ascii=False)}\n</script>' for x in lds)
     return f'''<!doctype html>
@@ -193,21 +199,21 @@ def shell(*, title, desc, url, img, w, h, lds, wa, main, og_type='website'):
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="Groods">
 <meta property="og:locale" content="en_IN">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
+<meta property="og:title" content="{social_title}">
+<meta property="og:description" content="{social_desc}">
 <meta property="og:image" content="{SITE}/assets/{img}">
 <meta property="og:image:width" content="{w}">
 <meta property="og:image:height" content="{h}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{title}">
-<meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{SITE}/assets/{img}">
+<meta name="twitter:title" content="{social_title}">
+<meta name="twitter:description" content="{social_desc}">
+<meta name="twitter:image" content="{SITE}/assets/{img}">{image_meta}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap"></noscript>
 {lds}
-<link rel="stylesheet" href="/assets/site.css?{CSS_V}">
+<link rel="stylesheet" href="/assets/site.css?{CSS_V}">{styles}
 </head>
 <body class="no-js">
 <a class="skip" href="#main">Skip to content</a>
@@ -218,7 +224,7 @@ def shell(*, title, desc, url, img, w, h, lds, wa, main, og_type='website'):
   <div class="wrap">
     <a class="logo" href="/" aria-label="Groods home"><img src="/assets/groods-logo.svg" alt="Groods" width="108" height="36"></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="/#what">What we do</a><a href="/#how">How to order</a><a href="/#reviews">Reviews</a><a href="/#about">About us</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a>
+      {nav}
     </nav>
     <div class="nav-cta">
       <a class="btn btn-call" href="tel:+919092162170" aria-label="Call 90 921 621 70"><svg><use href="#i-phone"/></svg><span class="t-long">Call</span></a>
@@ -231,7 +237,7 @@ def shell(*, title, desc, url, img, w, h, lds, wa, main, og_type='website'):
 {main}
 </main>
 
-{CONTACT}
+{contact}
 
 <footer>
   <div class="wrap">
@@ -244,7 +250,7 @@ def shell(*, title, desc, url, img, w, h, lds, wa, main, og_type='website'):
   </div>
 </footer>
 
-{BAR}
+{bar}
 
 <script src="/assets/site.js?{JS_V}"></script>
 </body>
@@ -260,7 +266,9 @@ def crumb_ld(items):
         {"@type":"ListItem","position":i+1,"name":n,"item":SITE+u} for i,(n,u) in enumerate(items)]}
 
 def faq_html(faq):
-    return '\n'.join(f'      <details class="rv" name="faq"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q,a in faq)
+    def language(question):
+        return ' lang="ta"' if any('\u0b80' <= ch <= '\u0bff' for ch in question) else ''
+    return '\n'.join(f'      <details class="rv" name="faq"{language(q)}><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q,a in faq)
 
 def faq_ld(faq):
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}
@@ -374,16 +382,17 @@ def page(key):
 # ---------- blog post ----------
 POST = dict(
   path='/biryani-delivery-tirupur/',
-  title='Biryani Delivery in Tirupur: 7 Places to Order | Groods',
-  desc='Biryani delivery in Tirupur from Hotel Sri Surya, Chettiar Kadai, Sasi Briyani Hotel, Junior Kuppanna and more. Order on WhatsApp with Groods.',
-  h1='Biryani delivery in Tirupur: <em>7 places you can order from</em>',
+  title='Biryani Delivery in Tirupur: 8 Places to Order | Groods',
+  desc='Order biryani in Tirupur from Dindigul Venu Briyani, Sri Alagappa, Sasi Briyani Hotel and more. Message Groods on WhatsApp for home delivery.',
+  h1='Biryani delivery in Tirupur: <em>8 places you can order from</em>',
   lead='Craving biryani? These are biryani spots across Tirupur that you can get delivered to your door with Groods. Just send us a WhatsApp message.',
-  published='2026-11-11',
+  published='2026-11-11', modified='2026-12-26',
   picks=[
     ('Hotel Sri Surya', 'One of our partner restaurants in Tirupur and a favourite with our customers. Send us your biryani order on WhatsApp and we will deliver it hot.'),
     ('Chettiar Kadai', 'Tirupur Chettiar Kadai, a non-veg favourite in the city. Order your biryani along with their chicken dishes, and we will bring it all in one trip.'),
     ('Sasi Briyani Hotel', 'A dedicated biryani hotel and one of our regular partners in Tirupur. Tell us what you want and our rider will bring it to you hot.'),
     ('Dindigul Sri Alagappa Briyani', 'Dindigul-style biryani, right here in Tirupur. A good pick if you like the Dindigul way of making it.'),
+    ('Dindigul Venu Briyani', 'A long-standing favourite on Avinashi Road in Gandhi Nagar. Try the mutton biryani with a side of mutton sukka. Groods brings the original hotel bill and adds only the delivery charge.'),
     ('The Biryani Theory', 'A restaurant built around biryani. Order for yourself or for the whole family.'),
     ('Junior Kuppanna', 'A well-known name in Tamil Nadu for non-veg meals. Add biryani to your order along with your other favourites.'),
     ('Padayappa Chettinad Hotel', 'Chettinad-style food in Tirupur. Pair your biryani with their other dishes in one order.'),
@@ -396,7 +405,7 @@ POST = dict(
     ('Know our hours', 'We deliver every day from 11:00 am to 3:30 pm and from 6:00 pm to 10:00 pm.'),
   ],
   faq=[
-    ('Where can I order biryani for delivery in Tirupur?', 'With Groods you can order biryani from Hotel Sri Surya, Chettiar Kadai, Sasi Briyani Hotel, Dindigul Sri Alagappa Briyani, The Biryani Theory, Junior Kuppanna, Padayappa Chettinad Hotel and other restaurants across Tirupur. Message us on WhatsApp or call 90 921 621 70.'),
+    ('Where can I order biryani for delivery in Tirupur?', 'With Groods you can order biryani from Hotel Sri Surya, Chettiar Kadai, Sasi Briyani Hotel, Dindigul Sri Alagappa Briyani, Dindigul Venu Briyani, The Biryani Theory, Junior Kuppanna, Padayappa Chettinad Hotel and other restaurants across Tirupur. Message us on WhatsApp or call 90 921 621 70.'),
     ('Can I order biryani from a restaurant that is not on this list?', 'Yes. Tell us the restaurant and the dishes and we will pick it up for you from anywhere in Tirupur.'),
     ('How do I pay for my biryani order?', 'We confirm the price with you first. You can pay online or pay on delivery.'),
   ],
@@ -408,7 +417,7 @@ def blog():
     trail = [('Home', '/'), ('Food delivery', '/food-delivery-tirupur/'), ('Biryani delivery in Tirupur', P['path'])]
     lds = [
       {"@context":"https://schema.org","@type":"Article","headline":re.sub('<[^>]+>','',P['h1']),"description":P['desc'],
-       "url":url,"mainEntityOfPage":url,"datePublished":P['published'],"dateModified":P['published'],"inLanguage":"en-IN",
+       "url":url,"mainEntityOfPage":url,"datePublished":P['published'],"dateModified":P['modified'],"inLanguage":"en-IN",
        "image":f"{SITE}/assets/rider-food.webp",
        "author":{"@type":"Organization","name":"Groods","url":f"{SITE}/"},
        "publisher":{"@type":"Organization","name":"Groods","logo":{"@type":"ImageObject","url":f"{SITE}/assets/groods-logo.svg"}},
@@ -469,6 +478,113 @@ open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n').write(b
 print('wrote', POST['path'])
 
 # ---------- restaurant pages ----------
+VENU = 'Dindigul Venu Briyani'
+ALAGAPPA = 'Dindigul Sri Alagappa Briyani'
+SPELL[VENU] = ['Dindigul Venu Biryani', 'Dindigul Venu Biriyani', 'Venu Biryani', 'Venu Briyani', 'திண்டுக்கல் வேணு பிரியாணி']
+VENU_MENU = {
+    'Biryanis': {
+        'Mutton Biryani': 'Venu’s signature dish. Tender mutton flavours the fragrant Dindigul-style rice as it cooks.',
+        'Chicken Biryani': 'Chicken and rice slow-cooked together, dum style. Try it with Pepper Chicken for extra heat.',
+        'Plain Mutton Biryani': 'The flavour of mutton biryani in the rice, with room to choose your own side.',
+    },
+    'Sides': {
+        'Mutton Sukka': 'A dry fry with masala clinging to each piece. Our pick to go with Plain Mutton Biryani.',
+        'Chicken 65': 'Crisp, spicy fried chicken. Order a plate for the table to share between bites of biryani.',
+        'Pepper Chicken': 'For anyone who likes the sharp heat of black pepper alongside fragrant rice.',
+    },
+}
+VENU_FAQ = [
+    ('How do I order Venu Biryani online in Tirupur?', 'Tap Order on WhatsApp and send Groods your dishes, quantities and delivery address. We check availability at the Gandhi Nagar restaurant, confirm the total and deliver to you. No sign-up needed.'),
+    ('Where is Dindigul Venu Briyani in Tiruppur?', 'Groods picks up from No. 9, Periyanayaki Towers, Avinashi Road, Gandhi Nagar, Tiruppur 641603.'),
+    ('What is Venu Biryani famous for?', 'Dindigul-style mutton biryani is the signature order. Chicken biryani and plain mutton biryani are also popular. For a side, try mutton sukka or ask if mutton kola urundai is available today.'),
+    ('Can I order mutton biryani from Venu on WhatsApp?', 'Yes. Tap Order on WhatsApp and ask Groods for mutton biryani from Venu. We’ll confirm availability and the total before pickup.'),
+    ('How can I check today’s menu and prices?', 'WhatsApp or call Groods on 90 921 621 70. We can check today’s price and availability with the restaurant, including dishes you don’t see here.'),
+    ('Do I pay the restaurant price and get the original bill?', 'Yes. Your rider brings the original hotel bill with your food. Groods adds no markup, platform fee or handling fee. You pay only the bill plus delivery.'),
+    ('How much does Venu Biryani delivery cost?', 'The delivery charge depends on the distance from Gandhi Nagar to your address. Share your location and we’ll confirm the charge before pickup.'),
+    ('When can I order from the Gandhi Nagar branch?', 'Groods delivers daily from 11 am to 3:30 pm and 6 pm to 10 pm. The restaurant’s hours and dish availability can vary. Message us to check before ordering.'),
+    ('Can you deliver to my home or office in Tirupur?', 'Yes. Send your area, street and a nearby landmark on WhatsApp so Groods can confirm delivery to your address. For an office order, include the company name and floor.'),
+    ('Can I call Groods to place an order?', 'Call 90 921 621 70 and ask for Dindigul Venu Briyani in Gandhi Nagar. This is the Groods delivery number. You can pay online or on delivery.'),
+]
+
+VENU_STYLES = """
+<style>
+.hero .lead strong{display:block;color:var(--ink);margin-top:10px}
+.hero-art.rest-art img{aspect-ratio:4/3;object-fit:cover;animation:none}
+.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+@media(max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.hero .cta-row{margin:0}.hero .btn-lg{padding:14px 12px}.bar .btn{white-space:normal}}
+.bill{width:100%;border-collapse:collapse;margin-bottom:16px}
+.bill th,.bill td{padding:10px 0;border-bottom:1px solid var(--line)}
+.bill th{text-align:left;font-weight:500}
+.bill td{text-align:right;font-weight:600;padding-left:12px}
+.bill .zero{color:var(--brand-d)}
+#menu{padding-top:0}
+#menu .sec-head{margin-bottom:24px}
+.venu-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:22px}
+.venu-picks .svc-box{padding:clamp(18px,3vw,32px)}
+.venu-picks h3{font-size:26px;margin:0 0 6px}
+.venu-picks ol{list-style:none}
+.venu-picks li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:20px 0}
+.venu-picks li+li{border-top:1px solid var(--line)}
+.venu-picks li:last-child{padding-bottom:0}
+.venu-picks .pick-n{width:36px;height:36px;font-size:18px}
+.venu-picks li:first-child .pick-n{background:var(--brand-btn);color:white}
+.venu-picks h4{font:700 20px/1.25 var(--head);margin:4px 0 6px}
+.venu-picks p{color:var(--mut);font-size:16px}
+.svc-body [lang=ta]{font-size:16px;line-height:1.85}
+</style>"""
+
+def venu_about():
+    groups = []
+    for category, dishes in VENU_MENU.items():
+        rows = '\n'.join(f'''          <li>
+            <span class="pick-n" aria-hidden="true">{rank}</span>
+            <div><h4>{html.escape(dish)}</h4><p>{html.escape(description)}</p></div>
+          </li>''' for rank, (dish, description) in enumerate(dishes.items(), 1))
+        groups.append(f'''      <div class="svc-box rv">
+        <h3>{category}</h3>
+        <ol role="list" aria-label="Groods’ top {category.lower()}">
+{rows}
+        </ol>
+      </div>''')
+    menu = '\n'.join(groups)
+    return f'''<section class="sec" id="about">
+  <div class="wrap svc-body">
+    <div class="rv">
+      <span class="eyebrow">Gandhi Nagar · Avinashi Road</span>
+      <h2>A Tirupur favourite for Dindigul-style biryani</h2>
+      <p>For over a decade, people in Tirupur have headed to Periyanayaki Towers on Avinashi Road for a plate of Venu’s mutton biryani. If you’re ordering for the first time, start there and ask for mutton kola urundai on the side if it’s available.</p>
+      <p>Explore another local favourite, <a class="inline" href="{PAGE_URL[ALAGAPPA]}">{ALAGAPPA}</a> in Velampalayam, or see our <a class="inline" href="/biryani-delivery-tirupur/">Tirupur biryani guide</a>.</p>
+      <p lang="ta"><strong>திருப்பூர் காந்தி நகரில் உள்ள திண்டுக்கல் வேணு பிரியாணி</strong> உணவகத்திலிருந்து மட்டன் பிரியாணி, சிக்கன் பிரியாணி, மட்டன் சுக்கா ஆகியவற்றை Groods மூலம் வீட்டிற்கே ஆர்டர் செய்யலாம். ஹோட்டல் பில் தொகையுடன் டெலிவரி கட்டணம் மட்டும் செலுத்தினால் போதும். பிளாட்ஃபார்ம் கட்டணமோ ஹேண்ட்லிங் கட்டணமோ கிடையாது.</p>
+    </div>
+    <div class="svc-box rv">
+      <h3 id="bill-heading">What you pay with Groods</h3>
+      <table class="bill" aria-labelledby="bill-heading">
+        <tr><th scope="row">Food</th><td>Original hotel bill</td></tr>
+        <tr><th scope="row">Food markup</th><td class="zero">₹0</td></tr>
+        <tr><th scope="row">Platform fee</th><td class="zero">₹0</td></tr>
+        <tr><th scope="row">Handling fee</th><td class="zero">₹0</td></tr>
+        <tr><th scope="row">Delivery</th><td>Based on distance</td></tr>
+      </table>
+      <p><strong>Your total is the hotel bill plus delivery.</strong> We confirm the charge before pickup and bring the original bill with your food.</p>
+      <a class="dish-order" href="{PARTNER_URL[VENU]}" data-label="{VENU}: Place order" target="_blank" rel="noopener">Order Venu Briyani on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Groods’ top picks</span>
+      <h2>What to order from Venu Biryani</h2>
+      <p>First time at Venu? Start with the signature Mutton Biryani. For a side to share, our first choice is Mutton Sukka.</p>
+    </div>
+    <div class="venu-picks">
+{menu}
+    </div>
+  </div>
+</section>'''
+
 ALSO = {'Sasi Briyani Hotel': 'Sasi Biryani Hotel', 'Dindigul Sri Alagappa Briyani': 'Dindigul Sri Alagappa Biryani'}  # common alternate spelling people search
 
 def pcard(x, indent='      '):
@@ -480,16 +596,16 @@ def pcard(x, indent='      '):
 #       note = one sentence unique to this restaurant. Only fill in what is TRUE;
 #       a restaurant with no entry gets a plainer page. Edit here, then rebuild.
 INFO = {
+    VENU: dict(style='Dindigul-style biryani', area='Gandhi Nagar', where='Gandhi Nagar, Avinashi Road',
+        dishes=[dish for group in VENU_MENU.values() for dish in group],
+        seo_title='Venu Biryani Delivery in Tirupur | Order Online – Groods',
+        seo_desc='Order Dindigul Venu Briyani from Gandhi Nagar, Tirupur on WhatsApp. Original hotel bill, no platform or handling fees. Only delivery extra.'),
     'Aroma': dict(style='North and South Indian food, paneer dishes and thalis', area='Valipalayam', where='Kumaran Road, Valipalayam',
         dishes=['Golden Fry Baby Corn', 'Ginger Garlic Paneer', 'Paneer Manchurian', 'Malai Kofta', 'Punjabi Malai Paneer', 'Tandoori rotis and parathas', 'South and North Indian thalis']),
-    'Four Monkeys': dict(style='Tamil-style chicken dishes and dosa', area='College Road', where='College Road',
-        dishes=['Chicken Pichupota Kari', 'Chicken Velayudhampalayam', 'Chicken Sivakasi', 'Ghee Roast Chicken', 'Mushroom Sivakasi', 'Paneer Masala Dosa']),
     'Hotel Maniam Classic': dict(style='Tamil non-veg dishes and parotta', area='Valipalayam', where='Kumaran Road, Valipalayam',
         dishes=['Nattu Kozhi Varuval', 'Mutton Satti Soru', 'Mutton Chettinad', 'Chicken Varutha Kari with Bun Parotta', 'Crab Soup', 'Kalmi Kebab']),
     'Hotel New Mohan': dict(style='parotta and chicken gravy dishes', area='Karuvampalayam', where='Mangalam Road, Karuvampalayam',
         dishes=['Bucket Chicken Gravy', 'Kothu Parotta', 'Special Egg Parotta', 'Bun Parotta', 'Chilli Chicken', 'Pepper Chicken Leg']),
-    'Hotel Sri Surya': dict(style='biryani, parotta and Tamil non-veg dishes', area='Avinashi Road', where='Avinashi Main Road and Mangalam Road',
-        dishes=['Bun Parotta', 'Mutton Biryani', 'Chicken Biryani', 'Pichipotta Nattu Kozhi', 'Mutton Kola Urundai', 'Elaneer (tender coconut) Payasam']),
     'The Kitchen Drama': dict(style='chicken dishes, kari dosa and parotta', area='Valipalayam', where='Kumaran Road and Park Road, Valipalayam',
         dishes=['Tirupur Chicken', 'Honey Chicken', 'Chicken Kari Dosa', 'Mutton Kari Dosa', 'Nool Parotta', 'Chicken Stuffed Paratha']),
     'Sasi Briyani Hotel': dict(style='biryani and parotta', area='Ram Nagar', where='Ram Nagar',
@@ -515,25 +631,431 @@ INFO = {
         dishes=['Grilled Chicken 20-20', 'Pepper Grill Chicken', 'Lemon Chicken Shawarma', 'Kerala Chicken Biryani', 'Kerala Mutton Biryani', 'Chicken Pollichathu', 'Prawns Tawa Fry']),
     'Padayappa Chettinad Hotel': dict(style='Chettinad-style non-veg dishes', area='Valipalayam', where='Valipalayam',
         dishes=['Padayappa Special Chicken', 'Mutton Sukka', 'Chicken Curry Dosa', 'Ghee Parotta', 'Egg Kudal', 'Non-Veg Meals']),
-    'Sandwich 99': dict(order_links=True, seo_title='Sandwich Delivery in Tirupur: Order Sandwich 99 | Groods',
-        seo_desc='Sandwich delivery in Tirupur: order Sandwich 99 online (Rathinasabapathy Puram). Peri Peri Sandwich, Paneer Sandwich, Alfredo Pasta, KitKat Shake. WhatsApp 90921 62170.',
-        also_line='Also searched as: sandwich delivery in Tirupur, Sandwich 99 online order, sandwich delivery near me.',
-        extra_faq=[('Can I order a sandwich, pasta and a shake together from Sandwich 99?', 'Yes. Put everything you want in one WhatsApp message, for example a Chicken Peri Peri Sandwich, Chicken Alfredo Pasta and a KitKat Shake, and we pick it all up in one trip.'),
-                   ('Can I order sandwiches online in Tirupur?', 'Yes. Order Sandwich 99 online through Groods on WhatsApp: tap the order button, tell us the sandwich, pasta or shake you want and your address, and we confirm the price before pickup.'),
-                   ('Is there sandwich delivery near me in Tirupur?', 'Groods delivers Sandwich 99 to homes and offices across Tirupur. Message us your area on WhatsApp and we will confirm delivery to you.'),
-                   ('Does Sandwich 99 have paneer or egg sandwiches?', 'Paneer Sandwich, Boiled Egg Masala Sandwich and Sweet Corn Chips Sandwich are among its popular items. Message us on WhatsApp and we will confirm what is available today.')],
-        style='sandwiches, pasta and shakes', area='Rathinasabapathy Puram', where='Rathinasabapathy Puram, Court Street',
-        dishes=['Chicken Peri Peri Sandwich', 'Boiled Egg Masala Sandwich', 'Sweet Corn Chips Sandwich', 'Paneer Sandwich', 'Chicken Alfredo Pasta', 'KitKat Shake'],
-        ta='சாண்ட்விச் 99 (Sandwich 99) திருப்பூர் முழுவதும் வீட்டிற்கே டெலிவரி. சாண்ட்விச், பாஸ்தா, ஷேக் ஆர்டர் செய்யுங்கள்.',
-        see_also=('/food-delivery-tirupur/', 'sandwich and snack delivery in Tirupur')),
     'Qasr Laban': dict(style='desserts and Arabic dishes', area='Padmavathi Puram', where='SAP Theatre Junction, Padmavathi Puram',
         dishes=['Pistachio Nutella Salankatia', 'Cheese Bomb', 'Kabsa', 'Pistachio Qashtuta', 'Kinder Heba Cake', 'Pistachio Koushri']),
 }
 
-def dish_li(n, d, inf):
-    if not inf.get('order_links'): return '<li>' + d + '</li>'
-    href = WA + quote(f'Hi Groods, I would like to order {d} from {n}.')
-    return f'<li>{d} · <a class="dish-order" href="{href}" target="_blank" rel="noopener" data-label="{n}: {d}">Order on WhatsApp</a></li>'
+SANDWICH_MENU = {
+    'Savoury sandwiches': [
+        ('Chicken Mayonnaise Cheese Sandwich', 'Toasted bread gives way to creamy chicken mayo and melted cheese. Our first pick for lunch.'),
+        ('Paneer Sandwich', 'Soft paneer and fresh vegetables make a mild, savoury filling.'),
+        ('Chicken Tikka Sandwich', 'Spiced chicken and crunchy vegetables for a little bite with every mouthful.'),
+        ('Chicken Peri Peri Sandwich', 'Choose this one for a sharper chilli kick.'),
+        ('Chicken Sandwich', 'The classic chicken option. Try it with Masala Fries if you want the spice on the side.'),
+    ],
+    'Sweet favourites': [
+        ('Chocolate Banana Sandwich', 'Soft slices of banana tucked into a layer of chocolate. Our pick for a sweet finish.'),
+        ('Chocolate Sandwich', 'Skip the fruit and go straight for chocolate between two slices of bread.'),
+        ('Chocolate Banana Dates Sandwich', 'Dates add a little chew and a deeper sweetness to the banana filling.'),
+        ('Brownie with Vanilla Ice Cream', 'A rich chocolate brownie with a scoop of cool vanilla ice cream.'),
+        ('Nuts Chocolate Sandwich', 'For a bit of crunch, choose nuts with chocolate instead of the softer banana filling.'),
+    ],
+    'Snacks and sides': [
+        ('Masala Fries', 'Golden fries tossed in spices. Put a portion in the middle of the table to share.'),
+        ('Egg Podimas Toast', 'Crumbled, seasoned eggs on toast for a savoury tea break.'),
+        ('Maggi Masala Sandwich', 'Masala noodles tucked into bread for a twist on an after-school favourite.'),
+        ('Sweet Corn Chilli Sandwich', 'Sweet kernels and a hit of chilli in the same bite.'),
+        ('Boiled Egg Masala Sandwich', 'Boiled eggs with masala for a filling savoury snack between meetings.'),
+    ],
+}
+
+SANDWICH_FAQ = [
+    ('How do I order Sandwich 99 online in Tirupur?', 'Tap Order on WhatsApp or call Groods on 90 921 621 70. Tell us what you’d like and where to deliver it. We’ll check availability with Sandwich 99 and confirm the total with you before pickup.'),
+    ('Where is Sandwich 99 in Tiruppur?', 'The shop is at 30, Court Street, TS Puram, Valipalayam, Tiruppur 641601, near Murugan Temple. Some listings use Kannipiran Colony or Rathinasabapathy Puram for the same shop.'),
+    ('What is Sandwich 99 famous for?', 'Try the Chocolate Banana Sandwich for something sweet or the Chicken Mayonnaise Cheese Sandwich for a savoury lunch. The Paneer Sandwich and Masala Fries are two more favourites.'),
+    ('Which chicken sandwich should I try?', 'Start with the classic Chicken Sandwich for a simple lunch. Choose Chicken Mayonnaise Cheese for a creamy filling, Chicken Tikka for spiced chicken with vegetables or Chicken Peri Peri for chilli heat.'),
+    ('Which chocolate sandwich should I order from Sandwich 99?', 'Try Chocolate Banana if you like soft fruit with chocolate. Choose Nuts Chocolate for crunch, or the plain Chocolate Sandwich if you prefer just the chocolate filling.'),
+    ('What vegetarian sandwiches can I order?', 'Try Paneer, Paneer Tikka, Sweet Corn Chilli or Sweet Corn Chips. For something sweet, ask for a Chocolate Banana Sandwich.'),
+    ('Can I order pasta, shakes and sandwiches together?', 'Yes. Send the whole order in one WhatsApp message. Ask us to check what’s available, including white sauce pasta, shakes and sides.'),
+    ('Can I order evening snacks from Sandwich 99 in Tirupur?', 'Yes. Groods takes evening deliveries from 6 pm to 10 pm, subject to the shop’s hours and availability. Try Egg Podimas Toast with Masala Fries or a Chocolate Banana Sandwich.'),
+    ('Can I order sandwiches for an office lunch in Tirupur?', 'Yes. Send the sandwich choices and quantities for your team in one WhatsApp message, along with the office location and preferred lunch time. Groods will check availability and confirm the delivery time with you.'),
+    ('Does Groods deliver Sandwich 99 to my area?', 'Send your neighbourhood or a nearby landmark on WhatsApp. We’ll confirm whether we can deliver from Court Street to your home or office before you place the order.'),
+    ('How do I confirm my Sandwich 99 order total?', 'Food ordered through Groods may cost more than at the counter. We’ll share the full total including delivery on WhatsApp and wait for your confirmation before pickup.'),
+    ('Can I request something missing from the menu highlights?', 'Yes. Tell us the dish you have in mind. We’ll check with Sandwich 99 on Court Street before confirming your order.'),
+]
+
+def sandwich_page(r, url, trail, lds):
+    name, wa = r['name'], r['wa']
+    cover = 'partners/sandwich-99-grilled-sandwiches.webp'
+    desc = 'Order Sandwich 99 in Tirupur on WhatsApp. Groods delivers chicken sandwiches, chocolate banana sandwiches and evening snacks from Court Street.'
+    restaurant = {
+        '@type': 'Restaurant', '@id': url + '#restaurant', 'name': name, 'alternateName': SPELL[name],
+        'logo': SITE + r['img'], 'servesCuisine': ['Sandwiches', 'Fast food', 'Desserts'],
+        'address': {'@type': 'PostalAddress', 'streetAddress': '30, Court Street, TS Puram, Valipalayam',
+                    'addressLocality': 'Tiruppur', 'addressRegion': 'Tamil Nadu', 'postalCode': '641601', 'addressCountry': 'IN'},
+        'hasMenu': {'@type': 'Menu', 'name': 'Sandwich 99 menu highlights', 'url': url + '#menu',
+                    'hasMenuSection': []},
+    }
+    lds[0]['description'] = desc
+    lds[0]['potentialAction']['location'] = restaurant
+    sections = []
+    for category, dishes in SANDWICH_MENU.items():
+        restaurant['hasMenu']['hasMenuSection'].append({
+            '@type': 'MenuSection', 'name': category,
+            'hasMenuItem': [{'@type': 'MenuItem', 'name': dish, 'description': note} for dish, note in dishes]})
+        rows = '\n'.join(f'''          <li>
+            <span aria-hidden="true">{i:02}</span>
+            <div><h4>{html.escape(dish)}</h4><p>{html.escape(note)}</p></div>
+          </li>''' for i, (dish, note) in enumerate(dishes, 1))
+        sections.append(f'''      <div class="menu-column rv">
+        <h3>{html.escape(category)}</h3>
+        <ol>
+{rows}
+        </ol>
+      </div>''')
+    menu = '\n'.join(sections)
+    order = f'<a class="btn btn-wa btn-lg" href="{wa}" target="_blank" rel="noopener" data-label="{name}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>'
+    main = f'''<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      {crumbs(trail)}
+      <span class="eyebrow">Court Street · Valipalayam</span>
+      <h1>Sandwich 99 <em>home delivery in Tirupur</em></h1>
+      <p class="lead">A Chicken Mayo Cheese Sandwich for lunch or a Chocolate Banana Sandwich to share? Order on WhatsApp and Groods will deliver from Court Street to your home or office.</p>
+      <div class="cta-row" id="heroCta">
+        {order}
+        <a class="menu-jump" href="#menu">See menu picks <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="order-note">See the total including delivery on WhatsApp before you confirm. In-store rates may differ.</p>
+    </div>
+    <div class="hero-art rest-art">
+      <img src="/assets/{cover}" width="1448" height="1086" fetchpriority="high" alt="Illustration of a grilled chicken and cheese sandwich, masala fries and a chocolate banana sandwich">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Groods’ top picks</span>
+      <h2 id="menu-title">What to order from Sandwich 99</h2>
+      <p>At this Court Street sandwich shop, even dessert comes between two slices of bread. Here’s where we’d start.</p>
+    </div>
+    <div class="menu-columns">
+{menu}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pairings">
+  <div class="wrap pairing-layout">
+    <div class="sec-head rv">
+      <span class="eyebrow">Groods’ suggested pairings</span>
+      <h2>Office lunches and evening snacks in Tirupur</h2>
+      <p>For a team lunch, mix paneer and chicken sandwiches with fries to share. For an evening snack, try a spicy toastie followed by something sweet.</p>
+      <p class="delivery-hours"><strong>Groods delivery hours</strong><br>Lunch · 11 am to 3:30 pm<br>Evening · 6 pm to 10 pm</p>
+      <p>We’ll check availability with Sandwich 99 when you order.</p>
+    </div>
+    <dl class="rv">
+      <dt>First time at Sandwich 99</dt><dd>Chicken Mayo Cheese Sandwich and Masala Fries</dd>
+      <dt>Vegetarian lunch</dt><dd>Paneer Tikka Sandwich and Sweet Corn Sandwich</dd>
+      <dt>Something spicy</dt><dd>Chicken Peri Peri Sandwich and a chilled Lemon Soda</dd>
+      <dt>Tea break</dt><dd>Egg Podimas Toast and Masala Fries</dd>
+      <dt>A different kind of toastie</dt><dd>Maggi Masala Sandwich and Sweet Corn Chilli Sandwich</dd>
+      <dt>For banana lovers</dt><dd>Chocolate Banana Sandwich and a Banana Shake</dd>
+      <dt>Dessert to share</dt><dd>Chocolate Sandwich and a Brownie with Vanilla Ice Cream</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap order-layout">
+    <div class="rv">
+      <h2>From Court Street to your door</h2>
+      <p>For sandwich delivery in Tirupur, send Groods your Sandwich 99 order on WhatsApp. We’ll share the total including delivery and wait for your go-ahead before pickup.</p>
+      <div class="cta-row">{order}<a class="call-link" href="tel:+919092162170">Call Groods</a></div>
+    </div>
+    <div class="rv" lang="ta">
+      <h2>திருப்பூர் சாண்ட்விச் 99 ஹோம் டெலிவரி</h2>
+      <p>அலுவலகத்தில் மதிய உணவுக்கு சிக்கன் மயோ சீஸ் சாண்ட்விச் வேண்டுமா? மாலை நேர ஸ்நாக்ஸுக்கு சாக்லேட் பனானா சாண்ட்விச் அல்லது மசாலா ஃப்ரைஸ் வேண்டுமா? திருப்பூர் கோர்ட் ஸ்ட்ரீட்டில் உள்ள சாண்ட்விச் 99 கடையிலிருந்து உங்கள் வீட்டிற்கோ அலுவலகத்திற்கோ Groods மூலம் ஆர்டர் செய்யலாம்.</p>
+      <p>Groods மூலம் ஆர்டர் செய்யும்போது உணவின் விலை கடையில் வாங்குவதை விட அதிகமாக இருக்கலாம். டெலிவரி உட்பட மொத்தத் தொகையை WhatsApp மூலம் தெரிவிப்போம். நீங்கள் உறுதி செய்த பிறகு உணவை வாங்கி வந்து தருவோம்.</p>
+    </div>
+  </div>
+</section>
+
+{faq_section('Sandwich 99 delivery in Tirupur', SANDWICH_FAQ)}
+
+<nav class="wrap explore" aria-label="More from Groods">
+  <a href="/restaurants/">All restaurants in Tirupur</a>
+  <a href="/food-delivery-tirupur/">Food delivery in Tirupur</a>
+</nav>'''
+    return shell(title='Sandwich 99 Tirupur – Menu & Online Delivery | Groods', desc=desc,
+                 url=url, img=cover, w=1448, h=1086, lds=lds, wa=wa, main=main, order_context=True,
+                 social_title='Order Sandwich 99 in Tirupur on WhatsApp | Groods',
+                 styles='\n<link rel="stylesheet" href="/assets/sandwich-99.css?v=2">')
+
+def restaurant_highlights(r, url, service, filename, street, postcode, cuisines):
+    """Render the same dishes in the visible menu and Restaurant structured data."""
+    with open(os.path.join(ROOT, 'tools', filename), encoding='utf-8') as f:
+        data = json.load(f)
+    name, wa = r['name'], r['wa']
+    menu = {'@type':'Menu', 'name':name+' menu highlights', 'url':url+'#menu', 'hasMenuSection':[]}
+    service['potentialAction']['location'] = {
+        '@type':'Restaurant', '@id':url+'#restaurant', 'name':name, 'alternateName':SPELL[name],
+        'image':SITE+r['img'], 'servesCuisine':cuisines,
+        'address':{'@type':'PostalAddress', 'streetAddress':street,
+                   'addressLocality':'Tiruppur', 'addressRegion':'Tamil Nadu', 'postalCode':postcode, 'addressCountry':'IN'},
+        'hasMenu':menu,
+    }
+    groups = []
+    for category, dishes in data['menu'].items():
+        menu['hasMenuSection'].append({
+            '@type':'MenuSection', 'name':category,
+            'hasMenuItem':[{'@type':'MenuItem', 'name':dish, 'description':note} for dish, note in dishes]})
+        rows = '\n'.join(f'            <li><h4>{html.escape(dish)}</h4><p>{html.escape(note)}</p></li>'
+                         for dish, note in dishes)
+        groups.append(f'''        <details class="course"{' open' if not groups else ''}>
+          <summary><h3>{html.escape(category)}</h3></summary>
+          <ul>
+{rows}
+          </ul>
+        </details>''')
+    courses = '\n'.join(groups)
+    pairs = '\n'.join(f'      <div><dt>{html.escape(label)}</dt><dd>{html.escape(dishes)}</dd></div>'
+                      for label, dishes in data['pairings'])
+    order = f'<a class="btn btn-wa btn-lg" href="{wa}" target="_blank" rel="noopener" data-label="{name}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>'
+    return data, courses, pairs, order
+
+def four_monkeys_page(r, url, trail, service):
+    wa = r['wa']
+    cover = 'partners/four-monkeys-kongu-lunch.webp'
+    dessert = 'partners/four-monkeys-elaneer-payasam.webp'
+    desc = 'Order Four Monkeys in Tirupur on WhatsApp with Groods. Try Dynamite Chicken, Japan Chicken, Arisi Paruppu Sadam and Elaneer Payasam from College Road.'
+    service['description'] = desc
+    data, courses, pairs, order = restaurant_highlights(
+        r, url, service, 'four_monkeys.json', 'Prime Plaza, College Road', '641602',
+        ['Kongu Nadu', 'South Indian', 'Chinese'])
+    faq = data['faq']
+    main = f'''<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      {crumbs(trail)}
+      <span class="eyebrow">Prime Plaza · College Road</span>
+      <h1>Four Monkeys <em>home delivery in Tirupur</em></h1>
+      <p class="lead">A plate of Arisi Paruppu Sadam, a side of Dynamite Chicken and a bowl of Elaneer Payasam. Send Groods your favourites and we’ll bring them to your home or office.</p>
+      <div class="cta-row" id="heroCta">
+        {order}
+        <a class="jump" href="#menu">Explore the menu <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="note">You’ll see the total including delivery before you confirm.</p>
+    </div>
+    <div class="hero-art rest-art">
+      <img src="/assets/{cover}" width="1200" height="900" fetchpriority="high" alt="Illustration of Arisi Paruppu Sadam and Dynamite Chicken on a banana leaf, with Japan Chicken and Elaneer Payasam">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu" aria-labelledby="menu-title">
+  <div class="wrap split">
+    <div class="intro">
+      <span class="eyebrow">Groods’ top picks</span>
+      <h2 id="menu-title">What to order at Four Monkeys</h2>
+      <p>For a first taste of this College Road kitchen, start with the Kongu classic <strong>Arisi Paruppu Sadam</strong>. The soft rice and lentils make a good base for a bolder side.</p>
+      <p>Sharing starters? Pair the creamy <strong>Japan Chicken</strong> with <strong>Chicken Ghee Podi</strong>. For a vegetarian table, try Paneer Dynamite and Mushroom Pallipalayam Gravy.</p>
+      <a class="jump" href="#pairings">See our meal pairings <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="courses">
+{courses}
+      <p class="note">These are menu highlights. Groods checks what’s available when you order.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap dessert" id="dessert">
+  <img src="/assets/{dessert}" loading="lazy" width="920" height="690" alt="Illustration of tender coconut payasam with pieces of young coconut">
+  <div>
+    <span class="kicker">Our dessert pick</span>
+    <h2>Elaneer Payasam</h2>
+    <p>After a peppery chicken starter, save a little room for the soft pieces of tender coconut in this creamy payasam.</p>
+    <p>Just here for dessert? Ask Groods about Elaneer Payasam delivery from Four Monkeys today.</p>
+    {order}
+  </div>
+</section>
+
+<section class="sec" id="pairings">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Meal ideas</span>
+      <h2>What goes well together?</h2>
+      <p>Pick a pairing for a quick office lunch, a family dinner or a few starters to share. These are suggestions from Groods.</p>
+    </div>
+    <dl class="pairs">
+{pairs}
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="pickup">
+  <div class="wrap">
+    <div class="pickup-grid">
+      <img src="{r['img']}" width="480" height="360" loading="lazy" alt="The illuminated Four Monkeys entrance on College Road in Tirupur">
+      <div>
+        <span class="eyebrow">College Road pickup</span>
+        <h2>From Prime Plaza to your door</h2>
+        <p>Order from Four Monkeys Dine In at Prime Plaza, College Road, Tiruppur. Message Groods with your dishes and location. We’ll confirm the total with you before pickup.</p>
+        <p><strong>Groods delivery hours</strong><br>11 am to 3:30 pm and 6 pm to 10 pm daily</p>
+        <p class="note">Pickup depends on the restaurant’s hours and dish availability.</p>
+        <div class="cta-row">{order}<a class="jump" href="tel:+919092162170"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call Groods</a></div>
+      </div>
+    </div>
+    <div class="tamil" lang="ta">
+      <h2>திருப்பூர் ஃபோர் மங்கீஸ் ஹோம் டெலிவரி</h2>
+      <p>மதிய உணவுக்கு அரிசி பருப்பு சாதத்துடன் டைனமைட் சிக்கன் வேண்டுமா? இரவு உணவுக்கு நூல் பரோட்டாவுடன் சிக்கன் கிரேவி, கடைசியாக இளநீர் பாயாசம் என உங்களுக்குப் பிடித்த உணவுகளைத் தேர்வு செய்யுங்கள்.</p>
+      <p>திருப்பூர் காலேஜ் ரோட்டில் உள்ள ஃபோர் மங்கீஸ் உணவகத்திலிருந்து ஜப்பான் சிக்கன், நெய் பொடி சிக்கன், பள்ளிபாளையம் சிக்கன், மட்டன் மசாலா ரைஸ், பன்னீர் டைனமைட் ஆகியவற்றையும் ஆர்டர் செய்யலாம். Groods எண்ணுக்கு WhatsApp மூலம் செய்தி அனுப்புங்கள். உங்கள் வீட்டிற்கோ அலுவலகத்திற்கோ உணவைக் கொண்டு வந்து தருகிறோம்.</p>
+    </div>
+  </div>
+</section>
+
+{faq_section('Four Monkeys delivery in Tirupur', faq)}
+
+<nav class="wrap related" aria-label="Explore more in Tirupur">
+  <a href="/restaurants/">All restaurants</a>
+  <a href="/biryani-delivery-tirupur/">Tirupur biryani guide</a>
+  <a href="/food-delivery-tirupur/">Food delivery in Tirupur</a>
+</nav>'''
+    return shell(title='Four Monkeys Tirupur – Menu & Online Delivery | Groods', desc=desc,
+                 url=url, img=cover, w=1200, h=900, lds=[service, crumb_ld(trail), faq_ld(faq)],
+                 wa=wa, main=main, order_context=True,
+                 nav_links=[('#menu','Menu'),('#dessert','Dessert'),('#pairings','Meal ideas'),('#pickup','How to order'),('#faq','FAQ')],
+                 social_title='Order Four Monkeys from College Road, Tirupur | Groods',
+                 styles='\n<link rel="stylesheet" href="/assets/four-monkeys.css?v=1">')
+
+def sri_surya_page(r, url, trail, service):
+    cover = 'partners/sri-surya-bun-parotta-hero.webp'
+    cover_alt = 'Two fluffy, golden Bun Parottas on a banana leaf with chicken gravy on the side'
+    lunch = 'partners/sri-surya-sunday-lunch.webp'
+    title = 'Hotel Sri Surya, Avinashi Road: Delivery in Tirupur | Groods'
+    desc = 'Hotel Sri Surya (Avinashi Road) home delivery in Tirupur: Bun Parotta, Mutton Biryani, Chicken Biryani. Order on WhatsApp or call 90921 62170.'
+    service['description'] = 'Order Hotel Sri Surya in Tirupur on WhatsApp. Get Bun Parotta, Chicken Biryani, Mutton Chukka and Elaneer Payasam delivered by Groods.'
+    data, courses, pairs, order = restaurant_highlights(
+        r, url, service, 'sri_surya.json',
+        '82, Avinashi Main Road, Padmavathi Puram, near Karur Vysya Bank, Kumar Nagar',
+        '641603', ['Tamil', 'South Indian'])
+    faq = data['faq']
+    restaurant = service['potentialAction']['location']
+    restaurant['logo'] = SITE + r['img']
+    service['mainEntityOfPage'] = {
+        '@type':'WebPage', '@id':url+'#webpage', 'url':url,
+        'name':'Hotel Sri Surya Tirupur – Menu & Online Delivery | Groods',
+        'alternativeHeadline':title, 'description':desc,
+        'inLanguage':['en-IN', 'ta-IN'], 'about':{'@id':restaurant['@id']},
+        'primaryImageOfPage':{'@type':'ImageObject', 'contentUrl':SITE+'/assets/'+cover,
+                              'width':1200, 'height':900, 'caption':cover_alt},
+        'image':[SITE+'/assets/'+cover, SITE+'/assets/'+lunch],
+        'mentions':{
+            '@type':'ItemList', 'url':url+'#pairings',
+            'name':'Groods meal ideas for Hotel Sri Surya in Tirupur',
+            'numberOfItems':len(data['pairings']),
+            'itemListElement':[
+                {'@type':'ListItem', 'position':i, 'name':label, 'description':dishes}
+                for i, (label, dishes) in enumerate(data['pairings'], 1)]
+        }
+    }
+    main = f'''<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      {crumbs(trail)}
+      <span class="eyebrow">Avinashi Road · Kumar Nagar</span>
+      <h1>Hotel Sri Surya <em>home delivery in Tirupur</em></h1>
+      <p class="lead">Bun Parotta with chicken gravy tonight? Or Mutton Biryani and a bowl of Elaneer Payasam for Sunday lunch? Order on WhatsApp and Groods will bring it to your door.</p>
+      <div class="cta-row" id="heroCta">
+        {order}
+        <a class="jump" href="#menu">Explore the menu <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="note">We’ll share the total including delivery before you confirm.</p>
+    </div>
+    <div class="hero-art rest-art">
+      <img src="/assets/{cover}" width="1200" height="900" fetchpriority="high" alt="{html.escape(cover_alt)}">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu" aria-labelledby="menu-title">
+  <div class="wrap split">
+    <div class="intro">
+      <span class="eyebrow">A familiar taste of Tirupur</span>
+      <h2 id="menu-title">Start with the Bun Parotta</h2>
+      <p>Pull apart the flaky layers, dip a golden edge in <strong>Chicken Gravy</strong> and save the soft middle for the last spoonful. That’s our favourite way to start dinner at Sri Surya.</p>
+      <p>Prefer something with a little crunch? Add <strong>Mutton Kola Urundai</strong> to share while the parotta is still warm.</p>
+      <a class="jump" href="#pairings">See our meal pairings <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="courses">
+      <h3 class="menu-heading">Hotel Sri Surya menu highlights</h3>
+{courses}
+      <p class="note">Lunch and dinner options can differ. Groods checks what’s available when you order.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap dessert" id="lunch">
+  <img src="/assets/{lunch}" loading="lazy" width="1200" height="900" alt="Mutton biryani on a banana leaf with two Mutton Kola Urundai, a boiled egg and gravy">
+  <div>
+    <span class="kicker">Sunday lunch at home</span>
+    <h2>Mutton Biryani with a side of chukka</h2>
+    <p>Start with a spoonful of the fragrant rice, then try it with a piece of dry-roasted mutton. For a family lunch, add Chicken Biryani and pass a plate of kola urundai around the table.</p>
+    {order}
+  </div>
+</section>
+
+<section class="sec" id="pairings">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Meal ideas</span>
+      <h2>What goes well together?</h2>
+      <p>Try one of these nine pairings from Groods or pick individual dishes for your table.</p>
+    </div>
+    <dl class="pairs">
+{pairs}
+    </dl>
+    <div class="extras">
+      <div>
+        <span class="kicker">Just the sides</span>
+        <h2>Rice ready at home? Let us bring the sides.</h2>
+        <p>Mix Pichipotta Nattu Kozhi into hot rice or spoon Chicken Gravy over it with a little Mutton Chukka on the side. Ask Groods which sides and gravies are available separately today.</p>
+      </div>
+      <div>
+        <span class="kicker">A sweet finish</span>
+        <h2>Save room for Elaneer Payasam</h2>
+        <p>After a peppery meal, the mild sweetness of tender coconut makes a welcome change. Scoop up a few soft pieces of coconut with each spoonful of creamy payasam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pickup">
+  <div class="wrap">
+    <div class="pickup-grid">
+      <img src="{r['img']}" width="480" height="360" loading="lazy" alt="Hotel Sri Surya’s red rooster logo with the words Since 1986">
+      <div>
+        <span class="eyebrow">Kumar Nagar pickup</span>
+        <h2>From Avinashi Road to your door</h2>
+        <p>Groods picks up from Hotel Sri Surya at 82, Avinashi Main Road, Padmavathi Puram, near Karur Vysya Bank, Kumar Nagar, Tiruppur 641603.</p>
+        <p>Order by WhatsApp or phone for delivery to your home or office. We’ll check your order with Sri Surya and confirm the total with you before pickup.</p>
+        <p><strong>Groods delivery hours</strong><br>11 am to 3:30 pm and 6 pm to 10 pm daily</p>
+        <div class="cta-row">{order}<a class="jump" href="tel:+919092162170"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call Groods</a></div>
+      </div>
+    </div>
+    <div class="tamil" lang="ta">
+      <h2>திருப்பூர் ஸ்ரீ சூர்யா ஹோட்டல் ஹோம் டெலிவரி</h2>
+      <p>திருப்பூர் அவிநாசி ரோட்டில் உள்ள ஸ்ரீ சூர்யா ஹோட்டலிலிருந்து உங்களுக்குப் பிடித்த உணவுகளை Groods மூலம் வீட்டிற்கே ஆர்டர் செய்யலாம். மதிய உணவுக்கு மட்டன் பிரியாணியுடன் மட்டன் சுக்கா, இரவுக்கு பன் பரோட்டாவுடன் சிக்கன் கிரேவி, இனிப்புக்கு இளநீர் பாயாசம் என உங்கள் விருப்பப்படி தேர்வு செய்யுங்கள்.</p>
+      <p>வீட்டில் சாதம் தயாராக இருக்கிறதா? பிச்சுப்போட்ட நாட்டுக்கோழி, பெப்பர் சிக்கன் போன்ற சைடு டிஷ்களை மட்டும் கூட ஆர்டர் செய்யலாம். Groods எண்ணுக்கு WhatsApp மூலம் செய்தி அனுப்புங்கள். உங்கள் வீட்டிற்கோ அலுவலகத்திற்கோ உணவைக் கொண்டு வந்து தருகிறோம்.</p>
+    </div>
+  </div>
+</section>
+
+{faq_section('Hotel Sri Surya delivery in Tirupur', faq)}
+
+<nav class="wrap related" aria-label="Explore more in Tirupur">
+  <a href="/restaurants/">All restaurants</a>
+  <a href="/biryani-delivery-tirupur/">Tirupur biryani guide</a>
+  <a href="/food-delivery-tirupur/">Food delivery in Tirupur</a>
+</nav>'''
+    return shell(title=title, desc=desc, social_image_alt=cover_alt, social_desc=service['description'],
+                 url=url, img=cover, w=1200, h=900, lds=[service, crumb_ld(trail), faq_ld(faq)],
+                 wa=r['wa'], main=main, order_context=True,
+                 nav_links=[('#menu','Menu'),('#lunch','Sunday lunch'),('#pairings','Meal ideas'),('#pickup','How to order'),('#faq','FAQ')],
+                 social_title='Order Hotel Sri Surya from Avinashi Road, Tirupur | Groods',
+                 styles='\n<link rel="stylesheet" href="/assets/four-monkeys.css?v=1">\n<link rel="stylesheet" href="/assets/sri-surya.css?v=3">')
 
 def rest_page(r):
     n = r['name']; path = f"/restaurants/{r['slug']}/"; url = SITE + path
@@ -547,11 +1069,17 @@ def rest_page(r):
       ('How much does delivery cost?', 'It depends on the distance. We confirm the full price with you before we pick up your order, and you can pay online or on delivery.'),
     ]
     inf = INFO.get(n)
-    if inf:
+    if n == VENU:
+        faq = VENU_FAQ
+    elif n == 'Sandwich 99':
+        faq = SANDWICH_FAQ
+    elif inf:
         faq.insert(0, (f'What is {n} known for?', f"{n} serves {inf['style']}. Popular orders include {', '.join(inf['dishes'][:-1])} and {inf['dishes'][-1]}. Based in {inf['where']}, Tirupur."))
     if inf and inf.get('extra_faq'):
         faq[1:1] = inf['extra_faq']
     same = [x for x in REST if x['group'] == r['group'] and x is not r]
+    if n == ALAGAPPA:
+        same.sort(key=lambda x: x['name'] != VENU)
     others = (same + [x for x in REST if x['group'] != r['group']])[:5]
     cards = '\n'.join(pcard(x) for x in others)
     lds = [
@@ -560,32 +1088,58 @@ def rest_page(r):
        "potentialAction":{"@type":"OrderAction","target":{"@type":"EntryPoint","urlTemplate":wa,"actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]},"deliveryMethod":"http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"},
        "provider":{"@type":"LocalBusiness","@id":f"{SITE}/#business","name":"Groods","telephone":"+919092162170","url":f"{SITE}/"}},
       crumb_ld(trail), faq_ld(faq)]
+    if n == 'Four Monkeys':
+        return four_monkeys_page(r, url, trail, lds[0])
+    if n == 'Hotel Sri Surya':
+        return sri_surya_page(r, url, trail, lds[0])
+    if n == 'Sandwich 99':
+        return sandwich_page(r, url, trail, lds)
+    lead = f'Craving {n}{alt}? Order on WhatsApp and Groods will pick up your food from {n} and deliver it to your door anywhere in Tirupur.'
+    cta = f'Order from {n}'
+    img_alt = f'{n}, Tirupur'
+    w, h = 480, 360
+    options = {}
+    if n == VENU:
+        lead = ('Order mutton or chicken biryani from Gandhi Nagar on WhatsApp. Groods delivers to your home or office.'
+                '<strong>Same hotel bill. Only delivery extra.</strong>No platform fee, handling fee or food markup.')
+        cta = 'Order on WhatsApp'
+        img_alt = 'Biryani served on a banana leaf at Dindigul Venu Briyani, Tirupur'
+        w, h = 1028, 924
+        options = dict(styles=VENU_STYLES, order_context=True,
+                       social_title='Order Venu Biryani in Tirupur – Same Hotel Bill, Only Delivery Extra')
+        lds[0]['description'] = inf['seo_desc']
+        restaurant = {"@type":"Restaurant", "@id":url+"#restaurant", "name":n, "alternateName":SPELL[n],
+                      "image":SITE+r['img'], "servesCuisine":"Dindigul-style biryani",
+                      "address":{"@type":"PostalAddress","streetAddress":"9, Periyanayaki Towers, Avinashi Road, Gandhi Nagar",
+                                 "addressLocality":"Tiruppur","addressRegion":"Tamil Nadu","postalCode":"641603","addressCountry":"IN"}}
+        lds[0]['potentialAction']['location'] = restaurant
     main = f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       {crumbs(trail)}
       <span class="eyebrow"><span class="pulse"></span>{html.escape(r['group'])} · {html.escape(inf['area'] + ', ') if inf else ''}Tirupur</span>
       <h1>{n} <em>home delivery in Tirupur</em></h1>
-      <p class="lead">Craving {n}{alt}? Order on WhatsApp and Groods will pick up your food from {n} and deliver it to your door anywhere in Tirupur.</p>
+      <p class="lead">{lead}</p>
       <div class="cta-row" id="heroCta">
-        <a class="btn btn-wa btn-lg" href="{wa}" target="_blank" rel="noopener" data-label="{n}"><svg><use href="#i-wa"/></svg>Order from {n}</a>
+        <a class="btn btn-wa btn-lg" href="{wa}" target="_blank" rel="noopener" data-label="{n}"><svg><use href="#i-wa"/></svg>{cta}</a>
         <a class="btn btn-call btn-lg" href="tel:+919092162170"><svg><use href="#i-phone"/></svg>Call 90 921 621 70</a>
       </div>
       <a class="hero-rate" href="{REVIEWS}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span>Groods: <b>4.7</b> on Google · 91 reviews</span></a>
     </div>
     <div class="hero-art rest-art">
-      <img src="{r['img']}" width="480" height="360" alt="{n}, Tirupur">
+      <img src="{r['img']}" width="{w}" height="{h}" alt="{img_alt}">
     </div>
   </div>
 </section>
 
-<section class="sec" id="about">
+'''
+    main += venu_about() if n == VENU else f'''<section class="sec" id="about">
   <div class="wrap svc-body">
     <div class="rv">
       <span class="eyebrow">Partner restaurant</span>
       <h2>Order {n} without leaving home</h2>
       <p>{n} is one of Groods’ partner restaurants in Tirupur{(' and serves ' + inf['style']) if inf else ''}. {('Based in ' + inf['where'] + ', Tirupur.') if inf else ''} You don’t need an app or an account: just send us your order on WhatsApp or call us, and our rider brings it to your home or office.</p>
-      {('<h3>Popular orders from ' + n + '</h3><ul style="margin:8px 0 16px;padding-left:20px;list-style:disc">' + ''.join(dish_li(n, d, inf) for d in inf['dishes']) + '</ul>') if inf else ''}
+      {('<h3>Popular orders from ' + n + '</h3><ul style="margin:8px 0 16px;padding-left:20px;list-style:disc">' + ''.join('<li>' + html.escape(d) + '</li>' for d in inf['dishes']) + '</ul>') if inf else ''}
       {('<p>' + inf['also_line'] + '</p>') if inf and inf.get('also_line') else ''}
       {('<p lang="ta">' + inf['ta'] + ' ' + CALL_TA + '</p>') if inf and inf.get('ta') else ''}
       {('<p>More like this: ' + '<a class="inline" href="' + inf['see_also'][0] + '">' + inf['see_also'][1] + '</a>.</p>') if inf and inf.get('see_also') else ''}
@@ -601,7 +1155,8 @@ def rest_page(r):
       </ul>
     </div>
   </div>
-</section>
+</section>'''
+    main += f'''
 
 {STEPS}
 
@@ -625,7 +1180,7 @@ def rest_page(r):
         desc = f'{n} ({inf["area"]}) home delivery in Tirupur: {top}Order on WhatsApp or call 90921 62170.' if inf else f'{n} home delivery in Tirupur. Order on WhatsApp or call 90921 62170: Groods picks up from the restaurant and delivers to your door, 11 am-3:30 pm and 6-10 pm.'
     if inf and inf.get('seo_title'): title = inf['seo_title']
     if inf and inf.get('seo_desc'): desc = inf['seo_desc']
-    return shell(title=title, desc=desc, url=url, img=r['img'].replace('/assets/', '', 1), w=480, h=360, lds=lds, wa=wa, main=main)
+    return shell(title=title, desc=desc, url=url, img=r['img'].replace('/assets/', '', 1), w=w, h=h, lds=lds, wa=wa, main=main, **options)
 
 def rest_index():
     path = '/restaurants/'; url = SITE + path

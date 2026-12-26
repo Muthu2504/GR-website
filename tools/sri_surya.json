@@ -1,0 +1,57 @@
+{
+  "menu": {
+    "Bun Parotta, dosa & gravies": [
+      ["Bun Parotta", "Pull apart the golden layers while they’re warm. The soft centre soaks up chicken or mutton gravy."],
+      ["Chicken Gravy", "A good first pick for dipping parotta. Spoon the last of the gravy over hot rice."],
+      ["Mutton Gravy", "Choose this for a deeper, meatier flavour with your Bun Parotta or Kal Dosa."],
+      ["Kal Dosa", "A soft, thick dosa with little pockets that catch the gravy."],
+      ["Chicken Dosa", "A savoury chicken filling makes this a dinner you can order on its own."]
+    ],
+    "Biryani & lunch": [
+      ["Chicken Biryani", "Fragrant rice and chicken for a one-plate lunch. Add Pepper Chicken if you like a little more heat."],
+      ["Mutton Biryani", "Our Sunday pick for the way the rice takes on the flavour of the mutton. Try a dry side with it."],
+      ["Non-Veg Meals", "For a rice lunch with a little variety, ask Groods which gravies and sides come with today’s meals."]
+    ],
+    "Chicken & mutton sides": [
+      ["Mutton Chukka", "A dry mutton fry with masala clinging to each piece. Try it between spoonfuls of biryani."],
+      ["Pepper Chicken", "A peppery side that cuts through a rich gravy and goes well with plain rice."],
+      ["Pichipotta Nattu Kozhi", "Shredded country chicken to mix into hot rice or tuck inside a piece of parotta."],
+      ["Mutton Kola Urundai", "Spiced minced mutton rolled into balls and fried. Break one open over your biryani."],
+      ["Tandoori Chicken", "A smoky starter to share while everyone serves themselves biryani."]
+    ],
+    "Dessert": [
+      ["Elaneer Payasam", "A creamy, gently sweet payasam with soft pieces of tender coconut. Our pick after a peppery meal."]
+    ]
+  },
+  "pairings": [
+    ["First time at Sri Surya", "Bun Parotta + Chicken Gravy"],
+    ["A hearty parotta dinner", "Bun Parotta + Mutton Gravy"],
+    ["Sunday lunch", "Mutton Biryani + Mutton Chukka"],
+    ["For pepper lovers", "Chicken Biryani + Pepper Chicken"],
+    ["Family lunch", "Chicken Biryani + Mutton Biryani + Tandoori Chicken"],
+    ["A soft dosa for dinner", "Kal Dosa + Chicken Gravy"],
+    ["Sides for rice at home", "Pichipotta Nattu Kozhi + Mutton Chukka"],
+    ["Biryani with a crunchy bite", "Chicken Biryani + Mutton Kola Urundai"],
+    ["Dinner with a sweet finish", "Bun Parotta + Chicken Gravy + Elaneer Payasam"]
+  ],
+  "faq": [
+    ["How do I order online from Hotel Sri Surya in Tirupur?", "Tap Order on WhatsApp to start a chat with Groods or call 90921 62170. We’ll check what’s available at Sri Surya and confirm the total with you before pickup."],
+    ["Which Hotel Sri Surya does Groods pick up from?", "We pick up from Hotel Sri Surya at 82, Avinashi Main Road, Padmavathi Puram, near Karur Vysya Bank in Kumar Nagar, Tiruppur."],
+    ["What should I try first at Hotel Sri Surya?", "For dinner, start with Bun Parotta and Chicken Gravy. For lunch, our pick is Mutton Biryani with Mutton Chukka on the side."],
+    ["Which gravy goes best with Bun Parotta?", "Chicken Gravy is our pick for dipping the soft layers. Try Mutton Gravy if you prefer a richer flavour."],
+    ["Can I get Mutton Biryani delivered for Sunday lunch?", "Yes, you can request it during the lunch window. Groods checks availability with the restaurant before confirming your order."],
+    ["Which chicken sides go well with rice?", "Choose Pepper Chicken for a peppery bite or Pichipotta Nattu Kozhi if you like shredded country chicken. For a side to share, try Tandoori Chicken."],
+    ["Can I order just Mutton Chukka or gravy?", "Yes. If you already have rice or parotta at home, ask for just the sides or gravy. We’ll check which dishes are available separately today."],
+    ["Does Sri Surya have a dessert I can order?", "Ask for Elaneer Payasam, a tender coconut dessert. Groods will check whether it’s available with your meal or on its own."],
+    ["What works well for a family lunch?", "Try a mix of Chicken Biryani and Mutton Biryani with Tandoori Chicken to share. Add Mutton Kola Urundai for a crisp side."],
+    ["Can Groods bring Sri Surya food to my office?", "Yes, we deliver to homes and offices in Tirupur. We’ll confirm delivery to your location and the estimated arrival time in the chat."],
+    ["When can I order from Hotel Sri Surya?", "Groods delivers daily from 11 am to 3:30 pm and from 6 pm to 10 pm. Pickup depends on the restaurant’s hours and which dishes are available."],
+    ["How will I know the total before I order?", "Groods shares the total including delivery and waits for your confirmation before pickup. Menu prices may differ from dine-in prices."],
+    ["How can I pay for my order?", "You can pay online or on delivery. Let Groods know which option you prefer when you confirm."],
+    ["How much does delivery from Hotel Sri Surya in Kumar Nagar cost?", "The delivery charge depends on the distance from Sri Surya on Avinashi Road to your home or office in Tirupur. Groods confirms the charge and the order total before pickup."],
+    ["Can I order Bun Parotta from Hotel Sri Surya for dinner without an app?", "Yes. Call Groods on 90921 62170 between 6 pm and 10 pm to order by phone. We’ll check whether Bun Parotta is available with Chicken Gravy or Mutton Gravy that evening."],
+    ["Which Sri Surya biryani goes well with Mutton Kola Urundai?", "Try Chicken Biryani if you want a contrast with the crisp mutton balls. For an all-mutton lunch, pair them with Mutton Biryani. Groods can check both dishes for your lunch order."],
+    ["திருப்பூர் குமார் நகரில் உள்ள ஸ்ரீ சூர்யா ஹோட்டலில் பிரியாணி ஆர்டர் செய்வது எப்படி?", "அவிநாசி ரோட்டில் உள்ள ஸ்ரீ சூர்யா ஹோட்டலிலிருந்து சிக்கன் பிரியாணி அல்லது மட்டன் பிரியாணி ஆர்டர் செய்ய Groods எண்ணுக்கு WhatsApp மூலம் செய்தி அனுப்புங்கள். மட்டன் கோலா உருண்டையும் வேண்டுமென்றால், அன்று கிடைக்கிறதா என்று கேட்டுச் சொல்கிறோம்."],
+    ["ஸ்ரீ சூர்யா பன் பரோட்டாவை இரவில் வீட்டிற்கு டெலிவரி செய்ய முடியுமா?", "ஆம். மாலை 6 மணி முதல் இரவு 10 மணி வரை Groods மூலம் ஆர்டர் செய்யலாம். பன் பரோட்டாவுடன் சிக்கன் கிரேவி அல்லது மட்டன் கிரேவி கிடைக்கிறதா என்று உணவகத்தில் விசாரித்து உறுதி செய்கிறோம்."]
+  ]
+}

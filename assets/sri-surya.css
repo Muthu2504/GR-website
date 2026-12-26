@@ -1,0 +1,23 @@
+/* Sri Surya colour and layout additions to the shared restaurant menu. */
+:root{--leaf:#214b33;--paper:#fffaef;--rule:#e8dcc2}
+.hero{background:linear-gradient(135deg,#fff3db,var(--paper) 58%,#f5dfac)}
+.hero h1,.intro h2,#pickup h2{color:var(--leaf)}
+.hero h1 em{color:#ac3622}
+.hero-art.rest-art img{border-color:#fffdf7;transform:none}
+.hero .eyebrow,.eyebrow{background:#ffebbe;color:#77400c;box-shadow:none}
+.menu-heading{font-size:18px;color:var(--leaf);padding:0 0 15px;border-bottom:1px solid var(--rule)}
+#lunch h2{font-size:clamp(30px,3.3vw,43px)}
+#lunch>img{object-position:74% center}
+@media(max-width:900px){
+  #lunch{grid-template-columns:minmax(0,1fr)}
+  #lunch>img{height:auto;aspect-ratio:4/3}
+}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,70px);margin-top:36px;
+  padding:clamp(24px,4vw,48px);border-radius:26px;background:#fff2d8}
+.extras .kicker{color:#953820}
+.extras h2{color:var(--leaf);font-size:clamp(26px,2.5vw,34px);margin:10px 0 14px}
+.extras p{color:#514737}
+@media(max-width:700px){
+  .extras{grid-template-columns:minmax(0,1fr);margin-top:22px}
+  .extras>div+div{border-top:1px solid #dfc698;padding-top:24px}
+}

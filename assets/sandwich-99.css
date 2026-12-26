@@ -1,0 +1,85 @@
+/* Loaded only on the Sandwich 99 restaurant page. */
+.hero{padding-bottom:64px}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+.hero h1{font-size:clamp(48px,5.4vw,70px);line-height:1.02}
+.hero h1 em{display:block;color:var(--brand-d);text-wrap:balance}
+.hero-art.rest-art{min-height:0}
+.hero-art.rest-art::before{display:none}
+.hero-art.rest-art img{width:100%;animation:none;transform:rotate(2deg)}
+.cta-row{gap:12px 24px;margin:26px 0 12px;align-items:center}
+.btn-wa{background:var(--brand-d)}
+.btn-wa:hover{background:#a42c25}
+.menu-jump,.call-link,.explore a{
+  display:inline-flex;min-height:44px;align-items:center;gap:8px;font-weight:600;
+  text-decoration:underline;text-underline-offset:4px
+}
+.menu-jump svg{width:18px;height:18px;transform:rotate(90deg)}
+.menu-jump:hover,.call-link:hover,.explore a:hover{color:var(--brand-d)}
+.order-note{max-width:440px;color:var(--mut);font-size:15px}
+.sec-head{max-width:740px}
+#menu{padding-top:42px}
+.menu-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,42px)}
+.menu-column h3{
+  padding:0 0 14px;border-bottom:3px solid var(--brand);font-size:clamp(22px,2.1vw,27px)
+}
+.menu-column:nth-child(2) h3{border-color:#83472e}
+.menu-column:nth-child(3) h3{border-color:#e69b30}
+.menu-column ol{list-style:none}
+.menu-column li{
+  display:grid;grid-template-columns:32px 1fr;align-items:start;gap:12px;padding:20px 0
+}
+.menu-column li+li{border-top:1px solid var(--line)}
+.menu-column li:last-child{padding-bottom:0}
+.menu-column li span{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
+  color:var(--brand-d);background:var(--tint);font:700 15px var(--head)
+}
+.menu-column li:first-child span{color:white;background:var(--brand-d)}
+.menu-column h4{font:700 20px/1.2 var(--head);margin:3px 0 6px}
+.menu-column p{color:var(--mut);font-size:16px}
+#pairings{background:#fff1e2;border-block:1px solid #f4e1cc}
+.pairing-layout,.order-layout{display:grid;grid-template-columns:2fr 3fr;gap:clamp(32px,6vw,96px)}
+.pairing-layout .sec-head{margin:0}
+.pairing-layout .delivery-hours{margin:22px 0 10px;padding-left:16px;border-left:3px solid var(--brand);line-height:1.7;color:var(--ink)}
+.pairing-layout .delivery-hours+p{font-size:16px}
+.pairing-layout dl{display:grid;grid-template-columns:2fr 3fr;align-content:start}
+.pairing-layout dt,.pairing-layout dd{padding:14px 0;border-bottom:1px solid #e6d1bc}
+.pairing-layout dt{font-weight:600;padding-right:20px}
+.pairing-layout dd{color:#594537}
+.pairing-layout dt:last-of-type,.pairing-layout dd:last-child{border:0}
+.order-layout{grid-template-columns:1fr 1fr}
+.order-layout h2{font-size:clamp(30px,3vw,40px)}
+.order-layout p{font-size:18px;color:var(--mut);margin-top:14px}
+.order-layout [lang=ta]{padding-left:36px;border-left:1px solid var(--line)}
+.order-layout [lang=ta] h2{font:600 21px/1.55 var(--body);letter-spacing:normal}
+.order-layout [lang=ta] p{font-size:16px;line-height:1.85}
+#faq{padding:0 0 32px}
+#faq .wrap{display:grid;grid-template-columns:1fr 2fr;gap:36px}
+.explore{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-bottom:48px}
+@media(max-width:960px){
+  .hero{padding-bottom:28px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:16px;max-width:660px}
+  .hero h1{font-size:clamp(36px,7.9vw,54px);max-width:590px}
+  .hero-art.rest-art{margin:4px 0;justify-self:start;width:min(100%,440px)}
+  .hero-art.rest-art img{transform:none;box-shadow:0 12px 26px -16px rgba(120,30,20,.35)}
+  .hero .order-note{order:6}
+  .hero .cta-row{margin:0}
+  .menu-columns{grid-template-columns:1fr;gap:38px}
+  .menu-column ol{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  .menu-column li:nth-child(2){border-top:0}
+  .pairing-layout,.order-layout,#faq .wrap{grid-template-columns:1fr;gap:24px}
+  .order-layout [lang=ta]{padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}
+  #faq .sec-head{margin:0}
+}
+@media(max-width:620px){
+  .hero-art.rest-art{justify-self:center;width:min(100%,364px)}
+  .hero p.lead{font-size:17px}
+  .hero .cta-row,.order-layout .cta-row{justify-content:center;gap:4px}
+  .btn-lg{padding:14px 12px}
+  .bar .btn{white-space:normal}
+  .menu-column ol,.pairing-layout dl{display:block}
+  .menu-column li{padding:16px 0}
+  .menu-column li:nth-child(2){border-top:1px solid var(--line)}
+  .pairing-layout dt{padding:12px 0 2px;border:0}
+  .pairing-layout dd{padding:0 0 12px}
+}
