@@ -43,20 +43,21 @@ REVIEWS = 'https://share.google/To2bdziSfGjPuQKso'
 SERVICES = {
  'food': dict(slug='food-delivery-tirupur', name='Food delivery', short='Food',
    title='Food Delivery in Tirupur – Order on WhatsApp | Groods',
-   desc='Food delivery in Tirupur from Hotel Sri Surya, Sasi Briyani Hotel, Junior Kuppanna and any restaurant you like. Order on WhatsApp or call 90921 62170.',
+   desc='Food delivery in Tirupur from Hotel Sri Surya, Sasi Briyani Hotel, Junior Kuppanna and any restaurant you like. No app needed: WhatsApp or call 90921 62170.',
    h1='Food delivery in <em>Tirupur</em>',
    lead='Hungry? Tell us the restaurant and the dishes. Our rider picks up your meal hot and brings it to your door, from our partner restaurants or any restaurant in Tirupur.',
    wa='Hi Groods, I would like to order food.', img=('rider-food.webp', 373, 543, False),
    alt='Groods rider delivering food in Tirupur',
    h2='Your favourite Tirupur restaurants, delivered',
-   body=['Groods is a local food delivery service in Tirupur. You do not need an app or an account. Send us your order on WhatsApp or call us, and we pick it up from the restaurant and deliver it to your home or office.',
+   body=['Looking for a food delivery app in Tirupur? With Groods you can order without installing one. Send us your order on WhatsApp or call us, and we pick it up from the restaurant and deliver it to your home or office.',
          'Order from one of our partner restaurants below, or ask us to pick up from any other restaurant in Tirupur. Biryani, meals, parottas, grills, sandwiches, pizza and desserts are all welcome.'],
    box='What you can order', points=[('Biryani and meals','From Tirupur’s favourite biryani hotels and messes.'),('Snacks, sandwiches and pizza','For a quick bite at home or at work.'),('Cakes and desserts','Handled carefully so they arrive in one piece.'),('Any restaurant you choose','Not on our list? Just tell us where to pick up.')],
    faq=[('Which restaurants can I order from in Tirupur?','You can order from our partner restaurants, including Junior Kuppanna, Sasi Briyani Hotel, Hotel Sri Surya, The Biryani Theory and Padayappa Chettinad Hotel. You can also ask us to pick up from any other restaurant in Tirupur.'),
         ('How do I order food for delivery?','Message us on WhatsApp or call 90 921 621 70 with the restaurant name, your dishes and your delivery address. We confirm your order and send a rider.'),
         ('Do you deliver cakes for birthdays and functions?','Yes. Customers regularly use Groods for cake and dessert delivery in Tirupur, and our riders handle them with care.'),
         ('What time can I order food?','We deliver food every day from 11:00 am to 3:30 pm and from 6:00 pm to 10:00 pm.'),
-        ('Do I need to download an app?','No. Just WhatsApp or call us. Our app is coming soon.')]),
+        ('Is there a food delivery app in Tirupur I can use for Groods?','You don’t need one. Groods is a local delivery service in Tirupur, and you order on WhatsApp or by phone, with nothing to download. Our own app for Android and iPhone is coming soon.'),
+        ('Can I order food online in Tirupur from any restaurant?','Yes. Send us the restaurant and the dishes on WhatsApp. If the restaurant is in Tirupur, we’ll check with them and pick up your order, even if it isn’t on our partner list.')]),
  'parcels': dict(slug='parcel-delivery-tirupur', name='Parcel delivery', short='Parcels',
    title='Parcel & Courier Delivery in Tirupur | Groods',
    desc='Parcel delivery in Tirupur, plus bus stand pickup and parcel booking on buses to nearby cities. WhatsApp or call 90921 62170.',
@@ -375,7 +376,7 @@ def page(key):
 
 {STEPS}
 
-{areas_section(s["name"].lower().replace(" delivery", "") + " delivery", TA[key])}
+{areas_section({"food":"food","parcels":"parcels","medicines":"medicines","groceries":"groceries"}[key], TA[key])}
 
 {faq_section(f'{s["name"]} in Tirupur: FAQs', s['faq'])}
 
