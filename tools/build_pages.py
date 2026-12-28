@@ -120,7 +120,8 @@ PARTNERS = [(r['wa'], r['name']) for r in REST]
 PARTNER_URL = {r['name']: r['wa'] for r in REST}
 PAGE_URL = {r['name']: f"/restaurants/{r['slug']}/" for r in REST}
 PROMO = block('<a class="promo rv" href="/biryani-delivery-tirupur/">', '</a>').replace('src="assets/', 'src="/assets/')
-CSS_V = 'v=12'
+CSS_V = 'v=13'
+BUTTONS = '\n<link rel="stylesheet" href="/assets/buttons.css?v=1">'  # loaded last on every page
 JS_V = 'v=6'
 
 AREAS = ['Avinashi Road', 'Palladam Road', 'Kangeyam Road', 'Dharapuram Road', 'P.N. Road', 'Kumar Nagar',
@@ -224,7 +225,7 @@ def shell(*, title, desc, url, img, w, h, lds, wa, main, og_type='website', soci
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap"></noscript>
 {lds}
-<link rel="stylesheet" href="/assets/site.css?{CSS_V}">{styles}
+<link rel="stylesheet" href="/assets/site.css?{CSS_V}">{styles}{BUTTONS}
 </head>
 <body class="no-js">
 <a class="skip" href="#main">Skip to content</a>
