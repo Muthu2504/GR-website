@@ -50,7 +50,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.02em;line-heig
 .hero{position:relative;margin-top:-72px;padding:128px 0 88px;overflow:hidden;
   background:radial-gradient(760px 480px at 82% 38%,#FFD9D4 0%,rgba(255,217,212,0) 65%),linear-gradient(180deg,#FFF1EE 0%,#FFFBFA 100%)}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(244,81,70,.16) 1.2px,transparent 1.4px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent 45%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 45%,#000 100%)}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.hero-grid{position:relative;z-index:0;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
 .pulse{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .hero .eyebrow{background:#fff;color:var(--ink);box-shadow:0 4px 14px -6px rgba(244,81,70,.4)}
@@ -62,7 +62,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.02em;line-heig
 .hero-rate .stars{color:#F5A623;letter-spacing:2px;font-size:16px}
 .hero-rate:hover b{text-decoration:underline}
 .hero-art{position:relative;display:grid;place-items:center;min-height:460px}
-.hero-art::before{content:"";position:absolute;width:min(430px,92%);aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#FFE9E6,#FFCFC9);box-shadow:inset 0 0 0 1.5px rgba(244,81,70,.18)}
+.hero-art::before{content:"";position:absolute;z-index:-1;width:min(430px,92%);aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#FFE9E6,#FFCFC9);box-shadow:inset 0 0 0 1.5px rgba(244,81,70,.18)}
 .hero-art img{position:relative;height:min(470px,60vw);width:auto;filter:drop-shadow(0 28px 26px rgba(120,30,20,.28));animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}
 .chip{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;padding:10px 16px 10px 10px;border-radius:99px;box-shadow:0 14px 30px -12px rgba(120,30,20,.4);animation:float 6s ease-in-out infinite}

@@ -1,0 +1,7 @@
+/* Restaurant pages built from tools/restaurants.json. Loads after four-monkeys.css. */
+.hero-art.rest-art img{max-width:480px;aspect-ratio:4/3;object-fit:cover;transform:none}
+.menu-heading{font-size:18px;color:var(--leaf);padding:0 0 15px}
+.dessert.text{grid-template-columns:minmax(0,1fr)}
+.dessert.text>div{max-width:820px}
+#pickup .pickup-grid.text{grid-template-columns:minmax(0,1fr);max-width:820px}
+.intro a.inline{color:var(--brand-d);font-weight:600;text-decoration:underline;text-underline-offset:3px}
