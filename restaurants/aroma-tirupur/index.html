@@ -4,11 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TRP4X7PG');</script>
+<script>
+// Queue events immediately. Give the first screen priority over analytics.
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+(function () {
+  var started = false;
+  function loadTags() {
+    if (started) return;
+    started = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRP4X7PG';
+    document.head.appendChild(script);
+  }
+  window.addEventListener('pointerdown', loadTags, {once:true, passive:true});
+  window.addEventListener('keydown', loadTags, {once:true});
+  window.addEventListener('scroll', loadTags, {once:true, passive:true});
+  window.addEventListener('load', function () {
+    // Also count visits without interaction once the page has settled.
+    setTimeout(function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(loadTags, {timeout:1000});
+      else loadTags();
+    }, 2000);
+  }, {once:true});
+})();
+</script>
 <!-- End Google Tag Manager -->
 <title>Aroma, Valipalayam: Delivery in Tirupur | Groods</title>
 <meta name="description" content="Aroma (Valipalayam) home delivery in Tirupur: Golden Fry Baby Corn, Ginger Garlic Paneer, Paneer Manchurian. Order on WhatsApp or call 90921 62170.">
@@ -37,10 +58,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="Aroma, Valipalayam: Delivery in Tirupur | Groods">
 <meta name="twitter:description" content="Aroma (Valipalayam) home delivery in Tirupur: Golden Fry Baby Corn, Ginger Garlic Paneer, Paneer Manchurian. Order on WhatsApp or call 90921 62170.">
 <meta name="twitter:image" content="https://groods.in/assets/partners/aroma.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap"></noscript>
+<!-- Site fonts -->
+<link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/funnel-sans.woff2" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(/assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:600 700;font-display:optional}
+@font-face{font-family:'Funnel Sans';src:url(/assets/fonts/funnel-sans.woff2) format('woff2');font-weight:400 600;font-display:optional}
+</style>
+<!-- End site fonts -->
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Service", "name": "Aroma home delivery in Tirupur", "serviceType": "Food delivery", "alternateName": ["Aroma Restaurant", "Aroma Restaurant Tirupur", "அரோமா"], "description": "Aroma (Valipalayam) home delivery in Tirupur: Golden Fry Baby Corn, Ginger Garlic Paneer, Paneer Manchurian. Order on WhatsApp or call 90921 62170.", "url": "https://groods.in/restaurants/aroma-tirupur/", "areaServed": {"@type": "City", "name": "Tirupur", "alternateName": ["Tiruppur", "திருப்பூர்"]}, "potentialAction": {"@type": "OrderAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://wa.me/919092162170?text=Hi%20Groods%2C%20I%20would%20like%20to%20order%20from%20Aroma.", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "location": {"@type": "Restaurant", "@id": "https://groods.in/restaurants/aroma-tirupur/#restaurant", "name": "Aroma", "alternateName": ["Aroma Restaurant", "Aroma Restaurant Tirupur", "அரோமா"], "image": "https://groods.in/assets/partners/aroma.webp", "servesCuisine": ["North Indian", "South Indian"], "address": {"@type": "PostalAddress", "streetAddress": "74, Kumaran Road, Kannipiran Colony, Valipalayam", "addressLocality": "Tiruppur", "addressRegion": "Tamil Nadu", "postalCode": "641601", "addressCountry": "IN"}, "hasMenu": {"@type": "Menu", "name": "Aroma menu highlights", "url": "https://groods.in/restaurants/aroma-tirupur/#menu", "hasMenuSection": [{"@type": "MenuSection", "name": "Starters", "hasMenuItem": [{"@type": "MenuItem", "name": "Golden Fry Baby Corn", "description": "Crisp fried baby corn. Eat it first, while the coating still crackles."}, {"@type": "MenuItem", "name": "Ginger Garlic Paneer", "description": "Paneer cubes tossed with plenty of ginger and garlic."}, {"@type": "MenuItem", "name": "Paneer Manchurian", "description": "Indo-Chinese paneer in a tangy, savoury sauce."}]}, {"@type": "MenuSection", "name": "Gravies", "hasMenuItem": [{"@type": "MenuItem", "name": "Malai Kofta", "description": "Soft dumplings in a creamy, mild gravy. Best with roti."}, {"@type": "MenuItem", "name": "Punjabi Malai Paneer", "description": "Paneer in a rich, creamy sauce for a North Indian dinner."}]}, {"@type": "MenuSection", "name": "Breads and thalis", "hasMenuItem": [{"@type": "MenuItem", "name": "Tandoori rotis and parathas", "description": "Breads for scooping up gravy. Tell us how many of each you need."}, {"@type": "MenuItem", "name": "South and North Indian thalis", "description": "A set meal with several small dishes. Ask which items are included today."}]}]}}}, "provider": {"@type": "LocalBusiness", "@id": "https://groods.in/#business", "name": "Groods", "telephone": "+919092162170", "url": "https://groods.in/"}}
 </script>
@@ -282,6 +307,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </dialog>
 
-<script src="/assets/site.js?v=6"></script>
+<script defer src="/assets/site.js?v=7"></script>
 </body>
 </html>

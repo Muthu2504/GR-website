@@ -4,11 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TRP4X7PG');</script>
+<script>
+// Queue events immediately. Give the first screen priority over analytics.
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+(function () {
+  var started = false;
+  function loadTags() {
+    if (started) return;
+    started = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRP4X7PG';
+    document.head.appendChild(script);
+  }
+  window.addEventListener('pointerdown', loadTags, {once:true, passive:true});
+  window.addEventListener('keydown', loadTags, {once:true});
+  window.addEventListener('scroll', loadTags, {once:true, passive:true});
+  window.addEventListener('load', function () {
+    // Also count visits without interaction once the page has settled.
+    setTimeout(function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(loadTags, {timeout:1000});
+      else loadTags();
+    }, 2000);
+  }, {once:true});
+})();
+</script>
 <!-- End Google Tag Manager -->
 <title>The Kitchen Drama, Valipalayam: Delivery in Tirupur | Groods</title>
 <meta name="description" content="The Kitchen Drama (Valipalayam) home delivery in Tirupur: Tirupur Chicken, Honey Chicken, Chicken Kari Dosa. Order on WhatsApp or call 90921 62170.">
@@ -37,10 +58,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="The Kitchen Drama, Valipalayam: Delivery in Tirupur | Groods">
 <meta name="twitter:description" content="The Kitchen Drama (Valipalayam) home delivery in Tirupur: Tirupur Chicken, Honey Chicken, Chicken Kari Dosa. Order on WhatsApp or call 90921 62170.">
 <meta name="twitter:image" content="https://groods.in/assets/partners/kitchen-drama.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap"></noscript>
+<!-- Site fonts -->
+<link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/funnel-sans.woff2" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(/assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:600 700;font-display:optional}
+@font-face{font-family:'Funnel Sans';src:url(/assets/fonts/funnel-sans.woff2) format('woff2');font-weight:400 600;font-display:optional}
+</style>
+<!-- End site fonts -->
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Service", "name": "The Kitchen Drama home delivery in Tirupur", "serviceType": "Food delivery", "alternateName": ["Kitchen Drama", "Kitchen Drama Tirupur", "தி கிச்சன் டிராமா"], "description": "The Kitchen Drama (Valipalayam) home delivery in Tirupur: Tirupur Chicken, Honey Chicken, Chicken Kari Dosa. Order on WhatsApp or call 90921 62170.", "url": "https://groods.in/restaurants/the-kitchen-drama-tirupur/", "areaServed": {"@type": "City", "name": "Tirupur", "alternateName": ["Tiruppur", "திருப்பூர்"]}, "potentialAction": {"@type": "OrderAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://wa.me/919092162170?text=Hi%20Groods%2C%20I%20would%20like%20to%20order%20from%20The%20Kitchen%20Drama.", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "location": {"@type": "Restaurant", "@id": "https://groods.in/restaurants/the-kitchen-drama-tirupur/#restaurant", "name": "The Kitchen Drama", "alternateName": ["Kitchen Drama", "Kitchen Drama Tirupur", "தி கிச்சன் டிராமா"], "image": "https://groods.in/assets/partners/kitchen-drama.webp", "servesCuisine": ["South Indian", "Chinese"], "address": {"@type": "PostalAddress", "streetAddress": "Kumaran Road, Valipalayam", "addressLocality": "Tiruppur", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "hasMenu": {"@type": "Menu", "name": "The Kitchen Drama menu highlights", "url": "https://groods.in/restaurants/the-kitchen-drama-tirupur/#menu", "hasMenuSection": [{"@type": "MenuSection", "name": "Chicken starters", "hasMenuItem": [{"@type": "MenuItem", "name": "Tirupur Chicken", "description": "A house dish that carries the city’s name. Ask us how it’s being made today."}, {"@type": "MenuItem", "name": "Honey Chicken", "description": "Sticky, sweet and savoury. The plate that empties first when children are around."}]}, {"@type": "MenuSection", "name": "Kari dosa", "hasMenuItem": [{"@type": "MenuItem", "name": "Chicken Kari Dosa", "description": "Dosa with a layer of spiced chicken on top. Cut it into wedges to share."}, {"@type": "MenuItem", "name": "Mutton Kari Dosa", "description": "The richer version, with minced or chopped mutton masala."}]}, {"@type": "MenuSection", "name": "Breads", "hasMenuItem": [{"@type": "MenuItem", "name": "Nool Parotta", "description": "Nool means thread. The parotta pulls apart in fine strands that hold gravy well."}, {"@type": "MenuItem", "name": "Chicken Stuffed Paratha", "description": "A flat paratha with chicken inside. Handy for a desk lunch."}]}]}}}, "provider": {"@type": "LocalBusiness", "@id": "https://groods.in/#business", "name": "Groods", "telephone": "+919092162170", "url": "https://groods.in/"}}
 </script>
@@ -281,6 +306,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </dialog>
 
-<script src="/assets/site.js?v=6"></script>
+<script defer src="/assets/site.js?v=7"></script>
 </body>
 </html>

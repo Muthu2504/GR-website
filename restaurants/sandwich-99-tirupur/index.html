@@ -4,11 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TRP4X7PG');</script>
+<script>
+// Queue events immediately. Give the first screen priority over analytics.
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+(function () {
+  var started = false;
+  function loadTags() {
+    if (started) return;
+    started = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRP4X7PG';
+    document.head.appendChild(script);
+  }
+  window.addEventListener('pointerdown', loadTags, {once:true, passive:true});
+  window.addEventListener('keydown', loadTags, {once:true});
+  window.addEventListener('scroll', loadTags, {once:true, passive:true});
+  window.addEventListener('load', function () {
+    // Also count visits without interaction once the page has settled.
+    setTimeout(function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(loadTags, {timeout:1000});
+      else loadTags();
+    }, 2000);
+  }, {once:true});
+})();
+</script>
 <!-- End Google Tag Manager -->
 <title>Sandwich 99 Tirupur – Menu &amp; Online Delivery | Groods</title>
 <meta name="description" content="Order Sandwich 99 in Tirupur on WhatsApp. Groods delivers chicken sandwiches, chocolate banana sandwiches and evening snacks from Court Street.">
@@ -37,10 +58,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="Order Sandwich 99 in Tirupur on WhatsApp | Groods">
 <meta name="twitter:description" content="Order Sandwich 99 in Tirupur on WhatsApp. Groods delivers chicken sandwiches, chocolate banana sandwiches and evening snacks from Court Street.">
 <meta name="twitter:image" content="https://groods.in/assets/partners/sandwich-99-grilled-sandwiches.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap"></noscript>
+<!-- Site fonts -->
+<link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/funnel-sans.woff2" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(/assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:600 700;font-display:optional}
+@font-face{font-family:'Funnel Sans';src:url(/assets/fonts/funnel-sans.woff2) format('woff2');font-weight:400 600;font-display:optional}
+</style>
+<!-- End site fonts -->
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Service", "name": "Sandwich 99 home delivery in Tirupur", "serviceType": "Food delivery", "alternateName": ["Sandwich99", "Sandwich-99", "சாண்ட்விச் 99"], "description": "Order Sandwich 99 in Tirupur on WhatsApp. Groods delivers chicken sandwiches, chocolate banana sandwiches and evening snacks from Court Street.", "url": "https://groods.in/restaurants/sandwich-99-tirupur/", "areaServed": {"@type": "City", "name": "Tirupur", "alternateName": ["Tiruppur", "திருப்பூர்"]}, "potentialAction": {"@type": "OrderAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://wa.me/919092162170?text=Hi%20Groods%2C%20I%20would%20like%20to%20order%20from%20Sandwich%2099.", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "location": {"@type": "Restaurant", "@id": "https://groods.in/restaurants/sandwich-99-tirupur/#restaurant", "name": "Sandwich 99", "alternateName": ["Sandwich99", "Sandwich-99", "சாண்ட்விச் 99"], "logo": "https://groods.in/assets/partners/sandwich-99.webp", "servesCuisine": ["Sandwiches", "Fast food", "Desserts"], "address": {"@type": "PostalAddress", "streetAddress": "30, Court Street, TS Puram, Valipalayam", "addressLocality": "Tiruppur", "addressRegion": "Tamil Nadu", "postalCode": "641601", "addressCountry": "IN"}, "hasMenu": {"@type": "Menu", "name": "Sandwich 99 menu highlights", "url": "https://groods.in/restaurants/sandwich-99-tirupur/#menu", "hasMenuSection": [{"@type": "MenuSection", "name": "Savoury sandwiches", "hasMenuItem": [{"@type": "MenuItem", "name": "Chicken Mayonnaise Cheese Sandwich", "description": "Toasted bread gives way to creamy chicken mayo and melted cheese. Our first pick for lunch."}, {"@type": "MenuItem", "name": "Paneer Sandwich", "description": "Soft paneer and fresh vegetables make a mild, savoury filling."}, {"@type": "MenuItem", "name": "Chicken Tikka Sandwich", "description": "Spiced chicken and crunchy vegetables for a little bite with every mouthful."}, {"@type": "MenuItem", "name": "Chicken Peri Peri Sandwich", "description": "Choose this one for a sharper chilli kick."}, {"@type": "MenuItem", "name": "Chicken Sandwich", "description": "The classic chicken option. Try it with Masala Fries if you want the spice on the side."}]}, {"@type": "MenuSection", "name": "Sweet favourites", "hasMenuItem": [{"@type": "MenuItem", "name": "Chocolate Banana Sandwich", "description": "Soft slices of banana tucked into a layer of chocolate. Our pick for a sweet finish."}, {"@type": "MenuItem", "name": "Chocolate Sandwich", "description": "Skip the fruit and go straight for chocolate between two slices of bread."}, {"@type": "MenuItem", "name": "Chocolate Banana Dates Sandwich", "description": "Dates add a little chew and a deeper sweetness to the banana filling."}, {"@type": "MenuItem", "name": "Brownie with Vanilla Ice Cream", "description": "A rich chocolate brownie with a scoop of cool vanilla ice cream."}, {"@type": "MenuItem", "name": "Nuts Chocolate Sandwich", "description": "For a bit of crunch, choose nuts with chocolate instead of the softer banana filling."}]}, {"@type": "MenuSection", "name": "Snacks and sides", "hasMenuItem": [{"@type": "MenuItem", "name": "Masala Fries", "description": "Golden fries tossed in spices. Put a portion in the middle of the table to share."}, {"@type": "MenuItem", "name": "Egg Podimas Toast", "description": "Crumbled, seasoned eggs on toast for a savoury tea break."}, {"@type": "MenuItem", "name": "Maggi Masala Sandwich", "description": "Masala noodles tucked into bread for a twist on an after-school favourite."}, {"@type": "MenuItem", "name": "Sweet Corn Chilli Sandwich", "description": "Sweet kernels and a hit of chilli in the same bite."}, {"@type": "MenuItem", "name": "Boiled Egg Masala Sandwich", "description": "Boiled eggs with masala for a filling savoury snack between meetings."}]}]}}}, "provider": {"@type": "LocalBusiness", "@id": "https://groods.in/#business", "name": "Groods", "telephone": "+919092162170", "url": "https://groods.in/"}}
 </script>
@@ -309,6 +334,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </dialog>
 
-<script src="/assets/site.js?v=6"></script>
+<script defer src="/assets/site.js?v=7"></script>
 </body>
 </html>

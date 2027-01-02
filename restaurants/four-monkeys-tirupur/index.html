@@ -4,11 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TRP4X7PG');</script>
+<script>
+// Queue events immediately. Give the first screen priority over analytics.
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+(function () {
+  var started = false;
+  function loadTags() {
+    if (started) return;
+    started = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRP4X7PG';
+    document.head.appendChild(script);
+  }
+  window.addEventListener('pointerdown', loadTags, {once:true, passive:true});
+  window.addEventListener('keydown', loadTags, {once:true});
+  window.addEventListener('scroll', loadTags, {once:true, passive:true});
+  window.addEventListener('load', function () {
+    // Also count visits without interaction once the page has settled.
+    setTimeout(function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(loadTags, {timeout:1000});
+      else loadTags();
+    }, 2000);
+  }, {once:true});
+})();
+</script>
 <!-- End Google Tag Manager -->
 <title>Four Monkeys Tirupur – Menu &amp; Online Delivery | Groods</title>
 <meta name="description" content="Order Four Monkeys in Tirupur on WhatsApp with Groods. Try Dynamite Chicken, Japan Chicken, Arisi Paruppu Sadam and Elaneer Payasam from College Road.">
@@ -37,10 +58,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="Order Four Monkeys from College Road, Tirupur | Groods">
 <meta name="twitter:description" content="Order Four Monkeys in Tirupur on WhatsApp with Groods. Try Dynamite Chicken, Japan Chicken, Arisi Paruppu Sadam and Elaneer Payasam from College Road.">
 <meta name="twitter:image" content="https://groods.in/assets/partners/four-monkeys-kongu-lunch.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap"></noscript>
+<!-- Site fonts -->
+<link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/funnel-sans.woff2" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(/assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:600 700;font-display:optional}
+@font-face{font-family:'Funnel Sans';src:url(/assets/fonts/funnel-sans.woff2) format('woff2');font-weight:400 600;font-display:optional}
+</style>
+<!-- End site fonts -->
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Service", "name": "Four Monkeys home delivery in Tirupur", "serviceType": "Food delivery", "alternateName": ["4 Monkeys", "Four Monkeys Dine In", "FourMonkeys", "ஃபோர் மங்கீஸ்"], "description": "Order Four Monkeys in Tirupur on WhatsApp with Groods. Try Dynamite Chicken, Japan Chicken, Arisi Paruppu Sadam and Elaneer Payasam from College Road.", "url": "https://groods.in/restaurants/four-monkeys-tirupur/", "areaServed": {"@type": "City", "name": "Tirupur", "alternateName": ["Tiruppur", "திருப்பூர்"]}, "potentialAction": {"@type": "OrderAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://wa.me/919092162170?text=Hi%20Groods%2C%20I%20would%20like%20to%20order%20from%20Four%20Monkeys.", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "location": {"@type": "Restaurant", "@id": "https://groods.in/restaurants/four-monkeys-tirupur/#restaurant", "name": "Four Monkeys", "alternateName": ["4 Monkeys", "Four Monkeys Dine In", "FourMonkeys", "ஃபோர் மங்கீஸ்"], "image": "https://groods.in/assets/partners/four-monkeys.webp", "servesCuisine": ["Kongu Nadu", "South Indian", "Chinese"], "address": {"@type": "PostalAddress", "streetAddress": "Prime Plaza, College Road", "addressLocality": "Tiruppur", "addressRegion": "Tamil Nadu", "postalCode": "641602", "addressCountry": "IN"}, "hasMenu": {"@type": "Menu", "name": "Four Monkeys menu highlights", "url": "https://groods.in/restaurants/four-monkeys-tirupur/#menu", "hasMenuSection": [{"@type": "MenuSection", "name": "Chicken starters", "hasMenuItem": [{"@type": "MenuItem", "name": "Chicken Dynamite", "description": "Our first pick with Arisi Paruppu Sadam. Alternate a bite of the saucy chicken with a spoonful of rice."}, {"@type": "MenuItem", "name": "Japan Chicken", "description": "Also listed as Chicken Japan. Choose it for a creamy contrast to Hot Pepper Chicken."}, {"@type": "MenuItem", "name": "Chicken Ghee Podi", "description": "A coating of spiced podi with the richness of ghee."}, {"@type": "MenuItem", "name": "Chicken Hot Pepper", "description": "A pepper-led starter to go with biryani or curd rice."}, {"@type": "MenuItem", "name": "Chicken Thara", "description": "Try Thara alongside Japan Chicken when you’re sharing starters."}, {"@type": "MenuItem", "name": "Chicken Pallipalayam", "description": "A Kongu favourite with the bite of dried chilli and coconut."}, {"@type": "MenuItem", "name": "Ghee Roast Chicken", "description": "A rich roast to pair with plain rice or a soft dosa."}, {"@type": "MenuItem", "name": "Chicken Pichupota Kari", "description": "Shredded chicken that’s easy to scoop up with parotta."}, {"@type": "MenuItem", "name": "Chicken Sivakasi", "description": "Try the chicken version alongside Mushroom Sivakasi for a mixed table."}, {"@type": "MenuItem", "name": "Chicken Velayudhampalayam", "description": "Another local pick for anyone working their way through the chicken starters."}]}, {"@type": "MenuSection", "name": "Rice and biryani", "hasMenuItem": [{"@type": "MenuItem", "name": "Arisi Paruppu Sadam", "description": "Rice and lentils cooked together, Kongu style. You might know it as Arisiyum Paruppum."}, {"@type": "MenuItem", "name": "Chicken Rice", "description": "A simple choice for an office lunch. Add a starter to share."}, {"@type": "MenuItem", "name": "Mutton Masala Rice", "description": "Choose this when you want the rice and spiced mutton together in one dish."}, {"@type": "MenuItem", "name": "Seeraga Samba Chicken Biryani", "description": "Fragrant small-grain rice with chicken. Try it with a peppery side."}, {"@type": "MenuItem", "name": "Ambur Chicken Biryani", "description": "The Ambur-style option on the College Road menu."}, {"@type": "MenuItem", "name": "Special Curd Rice", "description": "A cooling base for the stronger flavours of Mutton Chukka."}, {"@type": "MenuItem", "name": "Ghee Rice", "description": "Butter-soft rice with the aroma of ghee. Pair it with Mushroom Pallipalayam Gravy."}]}, {"@type": "MenuSection", "name": "Vegetarian favourites", "hasMenuItem": [{"@type": "MenuItem", "name": "Paneer Butter Gravy", "description": "A creamy paneer gravy for tearing and dipping garlic roti."}, {"@type": "MenuItem", "name": "Mushroom Pallipalayam Gravy", "description": "A mushroom take on Pallipalayam flavours, especially good with ghee rice."}, {"@type": "MenuItem", "name": "Paneer Dynamite", "description": "The paneer choice in the Dynamite range. Try it with Arisi Paruppu Sadam."}, {"@type": "MenuItem", "name": "Paneer Japan", "description": "For the creamy Japan-style starter with paneer."}, {"@type": "MenuItem", "name": "Paneer Tikka", "description": "A grilled starter to share while the rotis and gravies go around."}, {"@type": "MenuItem", "name": "Baby Corn Chettinad Gravy", "description": "Baby corn in a spiced gravy to go with rice or roti."}, {"@type": "MenuItem", "name": "Mushroom Sivakasi", "description": "A mushroom starter for the table alongside paneer or dosa."}, {"@type": "MenuItem", "name": "Paneer Masala Dosa", "description": "A savoury paneer filling folded into dosa."}]}, {"@type": "MenuSection", "name": "Gravies, breads and dinner", "hasMenuItem": [{"@type": "MenuItem", "name": "Four Monkeys Special Chicken Gravy", "description": "Look for 4M Special Chicken Gravy on the menu. Try it with Nool Parotta."}, {"@type": "MenuItem", "name": "Butter Chicken Gravy", "description": "A creamy gravy for sharing with rotis and a tandoori starter."}, {"@type": "MenuItem", "name": "Mutton Chukka", "description": "A dry mutton side to eat with small spoonfuls of curd rice."}, {"@type": "MenuItem", "name": "Butter Garlic Roti", "description": "Garlic and butter on warm roti. Order it alongside a paneer or chicken gravy."}, {"@type": "MenuItem", "name": "Nool Parotta", "description": "Pull apart the fine, thread-like layers and soak them in gravy."}, {"@type": "MenuItem", "name": "Chicken Kari Dosa", "description": "A filling dinner choice that brings chicken and dosa together."}, {"@type": "MenuItem", "name": "Tandoori Chicken", "description": "A grilled chicken option for a family meal with breads and gravies."}]}, {"@type": "MenuSection", "name": "Desserts", "hasMenuItem": [{"@type": "MenuItem", "name": "Elaneer Payasam", "description": "Tender coconut payasam, our pick after a spicy main course."}, {"@type": "MenuItem", "name": "Chocolate Brownie", "description": "A chocolate finish to share after dinner."}, {"@type": "MenuItem", "name": "Chocolate Brownie with Ice Cream", "description": "Ask Groods to check whether the ice cream option is available for your delivery."}]}]}}}, "provider": {"@type": "LocalBusiness", "@id": "https://groods.in/#business", "name": "Groods", "telephone": "+919092162170", "url": "https://groods.in/"}}
 </script>
@@ -318,6 +343,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </dialog>
 
-<script src="/assets/site.js?v=6"></script>
+<script defer src="/assets/site.js?v=7"></script>
 </body>
 </html>

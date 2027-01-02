@@ -32,6 +32,22 @@ def block(start, end):
     i = idx.index(start); j = idx.index(end, i) + len(end)
     return idx[i:j]
 
+# The homepage ships both small stylesheets with the HTML to avoid blocking
+# the first render on two extra connections. Keep the shared CSS authoritative.
+def inline_home_css():
+    sheets = []
+    for name in ('site.css', 'buttons.css'):
+        with open(os.path.join(ROOT, 'assets', name), encoding='utf-8') as f:
+            sheets.append(f.read().strip())
+    return '<style id="home-css">\n' + '\n'.join(sheets) + '\n</style>'
+
+updated = idx.replace(block('<style id="home-css">', '</style>'), inline_home_css())
+if updated != idx:
+    with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(updated)
+    idx = updated
+
+FONTS = block('<!-- Site fonts -->', '<!-- End site fonts -->')
 GTAG = block('<!-- Google Tag Manager -->', '<!-- End Google Tag Manager -->\n')
 SPRITE = block('<!-- icons -->', '</svg>\n\n<header')[:-len('\n\n<header')]
 CONTACT = block('<!-- CONTACT -->', '</section>')
@@ -122,7 +138,7 @@ PAGE_URL = {r['name']: f"/restaurants/{r['slug']}/" for r in REST}
 PROMO = block('<a class="promo rv" href="/biryani-delivery-tirupur/">', '</a>').replace('src="assets/', 'src="/assets/')
 CSS_V = 'v=13'
 BUTTONS = '\n<link rel="stylesheet" href="/assets/buttons.css?v=1">'  # loaded last on every page
-JS_V = 'v=6'
+JS_V = 'v=7'
 
 AREAS = ['Avinashi Road', 'Palladam Road', 'Kangeyam Road', 'Dharapuram Road', 'P.N. Road', 'Kumar Nagar',
          'Anupparpalayam', '15 Velampalayam', 'Veerapandi', 'Nallur', 'Rayapuram', 'Mannarai',
@@ -220,10 +236,7 @@ def shell(*, title, desc, url, img, w, h, lds, wa, main, og_type='website', soci
 <meta name="twitter:title" content="{social_title}">
 <meta name="twitter:description" content="{social_desc}">
 <meta name="twitter:image" content="{SITE}/assets/{img}">{image_meta}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap"></noscript>
+{FONTS}
 {lds}
 <link rel="stylesheet" href="/assets/site.css?{CSS_V}">{styles}{BUTTONS}
 </head>
@@ -264,7 +277,7 @@ def shell(*, title, desc, url, img, w, h, lds, wa, main, og_type='website', soci
 
 {bar}
 
-<script src="/assets/site.js?{JS_V}"></script>
+<script defer src="/assets/site.js?{JS_V}"></script>
 </body>
 </html>
 '''

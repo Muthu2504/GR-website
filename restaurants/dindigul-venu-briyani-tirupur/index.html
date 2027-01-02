@@ -4,11 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TRP4X7PG');</script>
+<script>
+// Queue events immediately. Give the first screen priority over analytics.
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+(function () {
+  var started = false;
+  function loadTags() {
+    if (started) return;
+    started = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRP4X7PG';
+    document.head.appendChild(script);
+  }
+  window.addEventListener('pointerdown', loadTags, {once:true, passive:true});
+  window.addEventListener('keydown', loadTags, {once:true});
+  window.addEventListener('scroll', loadTags, {once:true, passive:true});
+  window.addEventListener('load', function () {
+    // Also count visits without interaction once the page has settled.
+    setTimeout(function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(loadTags, {timeout:1000});
+      else loadTags();
+    }, 2000);
+  }, {once:true});
+})();
+</script>
 <!-- End Google Tag Manager -->
 <title>Venu Biryani Delivery in Tirupur | Order Online – Groods</title>
 <meta name="description" content="Order Dindigul Venu Briyani from Gandhi Nagar, Tirupur on WhatsApp. Mutton biryani, chicken biryani and mutton sukka delivered by Groods.">
@@ -37,10 +58,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="Venu Biryani Delivery in Tirupur | Order Online – Groods">
 <meta name="twitter:description" content="Order Dindigul Venu Briyani from Gandhi Nagar, Tirupur on WhatsApp. Mutton biryani, chicken biryani and mutton sukka delivered by Groods.">
 <meta name="twitter:image" content="https://groods.in/assets/partners/dindigul-venu-briyani.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap"></noscript>
+<!-- Site fonts -->
+<link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/funnel-sans.woff2" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(/assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:600 700;font-display:optional}
+@font-face{font-family:'Funnel Sans';src:url(/assets/fonts/funnel-sans.woff2) format('woff2');font-weight:400 600;font-display:optional}
+</style>
+<!-- End site fonts -->
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Service", "name": "Dindigul Venu Briyani home delivery in Tirupur", "serviceType": "Food delivery", "alternateName": ["Dindigul Venu Biryani", "Dindigul Venu Biriyani", "Venu Biryani", "Venu Briyani", "திண்டுக்கல் வேணு பிரியாணி"], "description": "Order Dindigul Venu Briyani from Gandhi Nagar, Tirupur on WhatsApp. Mutton biryani, chicken biryani and mutton sukka delivered by Groods.", "url": "https://groods.in/restaurants/dindigul-venu-briyani-tirupur/", "areaServed": {"@type": "City", "name": "Tirupur", "alternateName": ["Tiruppur", "திருப்பூர்"]}, "potentialAction": {"@type": "OrderAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://wa.me/919092162170?text=Hi%20Groods%2C%20I%20would%20like%20to%20order%20from%20Dindigul%20Venu%20Briyani.", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "location": {"@type": "Restaurant", "@id": "https://groods.in/restaurants/dindigul-venu-briyani-tirupur/#restaurant", "name": "Dindigul Venu Briyani", "alternateName": ["Dindigul Venu Biryani", "Dindigul Venu Biriyani", "Venu Biryani", "Venu Briyani", "திண்டுக்கல் வேணு பிரியாணி"], "image": "https://groods.in/assets/partners/dindigul-venu-briyani.webp", "servesCuisine": ["Dindigul-style biryani"], "address": {"@type": "PostalAddress", "streetAddress": "9, Periyanayaki Towers, Avinashi Road, Gandhi Nagar", "addressLocality": "Tiruppur", "addressRegion": "Tamil Nadu", "postalCode": "641603", "addressCountry": "IN"}, "hasMenu": {"@type": "Menu", "name": "Dindigul Venu Briyani menu highlights", "url": "https://groods.in/restaurants/dindigul-venu-briyani-tirupur/#menu", "hasMenuSection": [{"@type": "MenuSection", "name": "Biryanis", "hasMenuItem": [{"@type": "MenuItem", "name": "Mutton Biryani", "description": "Venu’s signature dish. Tender mutton flavours the fragrant Dindigul-style rice as it cooks."}, {"@type": "MenuItem", "name": "Chicken Biryani", "description": "Chicken and rice slow-cooked together, dum style. Try it with Pepper Chicken for extra heat."}, {"@type": "MenuItem", "name": "Plain Mutton Biryani", "description": "The flavour of mutton biryani in the rice, with room to choose your own side."}]}, {"@type": "MenuSection", "name": "Sides", "hasMenuItem": [{"@type": "MenuItem", "name": "Mutton Sukka", "description": "A dry fry with masala clinging to each piece. Our pick to go with Plain Mutton Biryani."}, {"@type": "MenuItem", "name": "Chicken 65", "description": "Crisp, spicy fried chicken. Order a plate for the table to share between bites of biryani."}, {"@type": "MenuItem", "name": "Pepper Chicken", "description": "For anyone who likes the sharp heat of black pepper alongside fragrant rice."}]}]}}}, "provider": {"@type": "LocalBusiness", "@id": "https://groods.in/#business", "name": "Groods", "telephone": "+919092162170", "url": "https://groods.in/"}}
 </script>
@@ -277,6 +302,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </dialog>
 
-<script src="/assets/site.js?v=6"></script>
+<script defer src="/assets/site.js?v=7"></script>
 </body>
 </html>

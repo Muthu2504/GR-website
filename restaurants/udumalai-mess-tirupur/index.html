@@ -4,11 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TRP4X7PG');</script>
+<script>
+// Queue events immediately. Give the first screen priority over analytics.
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+(function () {
+  var started = false;
+  function loadTags() {
+    if (started) return;
+    started = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRP4X7PG';
+    document.head.appendChild(script);
+  }
+  window.addEventListener('pointerdown', loadTags, {once:true, passive:true});
+  window.addEventListener('keydown', loadTags, {once:true});
+  window.addEventListener('scroll', loadTags, {once:true, passive:true});
+  window.addEventListener('load', function () {
+    // Also count visits without interaction once the page has settled.
+    setTimeout(function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(loadTags, {timeout:1000});
+      else loadTags();
+    }, 2000);
+  }, {once:true});
+})();
+</script>
 <!-- End Google Tag Manager -->
 <title>Udumalai Mess, Odakkadu: Delivery in Tirupur | Groods</title>
 <meta name="description" content="Udumalai Mess (Odakkadu) home delivery in Tirupur: Non-Veg Meals, Mutton Fry, Mutton Thokku. Order on WhatsApp or call 90921 62170.">
@@ -37,10 +58,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="Udumalai Mess, Odakkadu: Delivery in Tirupur | Groods">
 <meta name="twitter:description" content="Udumalai Mess (Odakkadu) home delivery in Tirupur: Non-Veg Meals, Mutton Fry, Mutton Thokku. Order on WhatsApp or call 90921 62170.">
 <meta name="twitter:image" content="https://groods.in/assets/partners/udumalai-mess.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap"></noscript>
+<!-- Site fonts -->
+<link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/funnel-sans.woff2" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(/assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:600 700;font-display:optional}
+@font-face{font-family:'Funnel Sans';src:url(/assets/fonts/funnel-sans.woff2) format('woff2');font-weight:400 600;font-display:optional}
+</style>
+<!-- End site fonts -->
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Service", "name": "Udumalai Mess home delivery in Tirupur", "serviceType": "Food delivery", "alternateName": ["Udumalai Mess Tirupur", "உடுமலை மெஸ்"], "description": "Udumalai Mess (Odakkadu) home delivery in Tirupur: Non-Veg Meals, Mutton Fry, Mutton Thokku. Order on WhatsApp or call 90921 62170.", "url": "https://groods.in/restaurants/udumalai-mess-tirupur/", "areaServed": {"@type": "City", "name": "Tirupur", "alternateName": ["Tiruppur", "திருப்பூர்"]}, "potentialAction": {"@type": "OrderAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://wa.me/919092162170?text=Hi%20Groods%2C%20I%20would%20like%20to%20order%20from%20Udumalai%20Mess.", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "location": {"@type": "Restaurant", "@id": "https://groods.in/restaurants/udumalai-mess-tirupur/#restaurant", "name": "Udumalai Mess", "alternateName": ["Udumalai Mess Tirupur", "உடுமலை மெஸ்"], "image": "https://groods.in/assets/partners/udumalai-mess.webp", "servesCuisine": ["Tamil", "South Indian"], "address": {"@type": "PostalAddress", "streetAddress": "Stanes Road, Odakkadu", "addressLocality": "Tiruppur", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "hasMenu": {"@type": "Menu", "name": "Udumalai Mess menu highlights", "url": "https://groods.in/restaurants/udumalai-mess-tirupur/#menu", "hasMenuSection": [{"@type": "MenuSection", "name": "Lunch", "hasMenuItem": [{"@type": "MenuItem", "name": "Non-Veg Meals", "description": "The full rice lunch with gravies. Tell us how many and we’ll check what’s served today."}]}, {"@type": "MenuSection", "name": "Mutton and fish", "hasMenuItem": [{"@type": "MenuItem", "name": "Mutton Fry", "description": "Dry-fried mutton with masala. Keep it for the last few mouthfuls of rice."}, {"@type": "MenuItem", "name": "Mutton Thokku", "description": "A thick mutton masala that coats rice well."}, {"@type": "MenuItem", "name": "Fish Fry", "description": "Masala-coated fish, fried. Squeeze lime over it at the table."}]}, {"@type": "MenuSection", "name": "Chicken", "hasMenuItem": [{"@type": "MenuItem", "name": "Hot Pepper Chicken", "description": "Pepper-heavy chicken that wakes up a plain rice meal."}, {"@type": "MenuItem", "name": "Chilli Chicken", "description": "The familiar Indo-Chinese favourite, for anyone not in the mood for meals."}]}]}}}, "provider": {"@type": "LocalBusiness", "@id": "https://groods.in/#business", "name": "Groods", "telephone": "+919092162170", "url": "https://groods.in/"}}
 </script>
@@ -282,6 +307,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </dialog>
 
-<script src="/assets/site.js?v=6"></script>
+<script defer src="/assets/site.js?v=7"></script>
 </body>
 </html>

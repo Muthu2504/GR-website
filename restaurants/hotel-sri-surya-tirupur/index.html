@@ -4,11 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TRP4X7PG');</script>
+<script>
+// Queue events immediately. Give the first screen priority over analytics.
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+(function () {
+  var started = false;
+  function loadTags() {
+    if (started) return;
+    started = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRP4X7PG';
+    document.head.appendChild(script);
+  }
+  window.addEventListener('pointerdown', loadTags, {once:true, passive:true});
+  window.addEventListener('keydown', loadTags, {once:true});
+  window.addEventListener('scroll', loadTags, {once:true, passive:true});
+  window.addEventListener('load', function () {
+    // Also count visits without interaction once the page has settled.
+    setTimeout(function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(loadTags, {timeout:1000});
+      else loadTags();
+    }, 2000);
+  }, {once:true});
+})();
+</script>
 <!-- End Google Tag Manager -->
 <title>Hotel Sri Surya, Avinashi Road: Delivery in Tirupur | Groods</title>
 <meta name="description" content="Hotel Sri Surya (Avinashi Road) home delivery in Tirupur: Bun Parotta, Mutton Biryani, Chicken Biryani. Order on WhatsApp or call 90921 62170.">
@@ -39,10 +60,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:image" content="https://groods.in/assets/partners/sri-surya-bun-parotta-hero.webp">
 <meta property="og:image:alt" content="Two fluffy, golden Bun Parottas on a banana leaf with chicken gravy on the side">
 <meta name="twitter:image:alt" content="Two fluffy, golden Bun Parottas on a banana leaf with chicken gravy on the side">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Funnel+Sans:wght@400;500;600&display=swap"></noscript>
+<!-- Site fonts -->
+<link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/funnel-sans.woff2" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(/assets/fonts/bricolage-grotesque.woff2) format('woff2');font-weight:600 700;font-display:optional}
+@font-face{font-family:'Funnel Sans';src:url(/assets/fonts/funnel-sans.woff2) format('woff2');font-weight:400 600;font-display:optional}
+</style>
+<!-- End site fonts -->
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Service", "name": "Hotel Sri Surya home delivery in Tirupur", "serviceType": "Food delivery", "alternateName": ["Hotel Surya", "Sri Surya Hotel", "Surya Hotel", "Hotel Sree Surya", "ஸ்ரீ சூர்யா ஹோட்டல்", "Hotel Sir Surya"], "description": "Order Hotel Sri Surya in Tirupur on WhatsApp. Get Bun Parotta, Chicken Biryani, Mutton Chukka and Elaneer Payasam delivered by Groods.", "url": "https://groods.in/restaurants/hotel-sri-surya-tirupur/", "areaServed": {"@type": "City", "name": "Tirupur", "alternateName": ["Tiruppur", "திருப்பூர்"]}, "potentialAction": {"@type": "OrderAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://wa.me/919092162170?text=Hi%20Groods%2C%20I%20would%20like%20to%20order%20from%20Hotel%20Sri%20Surya.", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "location": {"@type": "Restaurant", "@id": "https://groods.in/restaurants/hotel-sri-surya-tirupur/#restaurant", "name": "Hotel Sri Surya", "alternateName": ["Hotel Surya", "Sri Surya Hotel", "Surya Hotel", "Hotel Sree Surya", "ஸ்ரீ சூர்யா ஹோட்டல்", "Hotel Sir Surya"], "image": "https://groods.in/assets/partners/sri-surya.webp", "servesCuisine": ["Tamil", "South Indian"], "address": {"@type": "PostalAddress", "streetAddress": "Nataraj Ginning Factory Mill Complex, Bungalow Stop, Avinashi - Tiruppur Road, opposite RK Residency Hotel, Murungapalayam, Odakkadu", "addressLocality": "Tiruppur", "addressRegion": "Tamil Nadu", "postalCode": "641602", "addressCountry": "IN"}, "hasMenu": {"@type": "Menu", "name": "Hotel Sri Surya menu highlights", "url": "https://groods.in/restaurants/hotel-sri-surya-tirupur/#menu", "hasMenuSection": [{"@type": "MenuSection", "name": "Bun Parotta, dosa & gravies", "hasMenuItem": [{"@type": "MenuItem", "name": "Bun Parotta", "description": "Pull apart the golden layers while they’re warm. The soft centre soaks up chicken or mutton gravy."}, {"@type": "MenuItem", "name": "Chicken Gravy", "description": "A good first pick for dipping parotta. Spoon the last of the gravy over hot rice."}, {"@type": "MenuItem", "name": "Mutton Gravy", "description": "Choose this for a deeper, meatier flavour with your Bun Parotta or Kal Dosa."}, {"@type": "MenuItem", "name": "Kal Dosa", "description": "A soft, thick dosa with little pockets that catch the gravy."}, {"@type": "MenuItem", "name": "Chicken Dosa", "description": "A savoury chicken filling makes this a dinner you can order on its own."}]}, {"@type": "MenuSection", "name": "Biryani & lunch", "hasMenuItem": [{"@type": "MenuItem", "name": "Chicken Biryani", "description": "Fragrant rice and chicken for a one-plate lunch. Add Pepper Chicken if you like a little more heat."}, {"@type": "MenuItem", "name": "Mutton Biryani", "description": "Our Sunday pick for the way the rice takes on the flavour of the mutton. Try a dry side with it."}, {"@type": "MenuItem", "name": "Non-Veg Meals", "description": "For a rice lunch with a little variety, ask Groods which gravies and sides come with today’s meals."}]}, {"@type": "MenuSection", "name": "Chicken & mutton sides", "hasMenuItem": [{"@type": "MenuItem", "name": "Mutton Chukka", "description": "A dry mutton fry with masala clinging to each piece. Try it between spoonfuls of biryani."}, {"@type": "MenuItem", "name": "Pepper Chicken", "description": "A peppery side that cuts through a rich gravy and goes well with plain rice."}, {"@type": "MenuItem", "name": "Pichipotta Nattu Kozhi", "description": "Shredded country chicken to mix into hot rice or tuck inside a piece of parotta."}, {"@type": "MenuItem", "name": "Mutton Kola Urundai", "description": "Spiced minced mutton rolled into balls and fried. Break one open over your biryani."}, {"@type": "MenuItem", "name": "Tandoori Chicken", "description": "A smoky starter to share while everyone serves themselves biryani."}]}, {"@type": "MenuSection", "name": "Dessert", "hasMenuItem": [{"@type": "MenuItem", "name": "Elaneer Payasam", "description": "A creamy, gently sweet payasam with soft pieces of tender coconut. Our pick after a peppery meal."}]}]}, "logo": "https://groods.in/assets/partners/sri-surya.webp"}}, "provider": {"@type": "LocalBusiness", "@id": "https://groods.in/#business", "name": "Groods", "telephone": "+919092162170", "url": "https://groods.in/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://groods.in/restaurants/hotel-sri-surya-tirupur/#webpage", "url": "https://groods.in/restaurants/hotel-sri-surya-tirupur/", "name": "Hotel Sri Surya Tirupur – Menu & Online Delivery | Groods", "alternativeHeadline": "Hotel Sri Surya, Avinashi Road: Delivery in Tirupur | Groods", "description": "Hotel Sri Surya (Avinashi Road) home delivery in Tirupur: Bun Parotta, Mutton Biryani, Chicken Biryani. Order on WhatsApp or call 90921 62170.", "inLanguage": ["en-IN", "ta-IN"], "about": {"@id": "https://groods.in/restaurants/hotel-sri-surya-tirupur/#restaurant"}, "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://groods.in/assets/partners/sri-surya-bun-parotta-hero.webp", "width": 1200, "height": 900, "caption": "Two fluffy, golden Bun Parottas on a banana leaf with chicken gravy on the side"}, "image": ["https://groods.in/assets/partners/sri-surya-bun-parotta-hero.webp", "https://groods.in/assets/partners/sri-surya-sunday-lunch.webp"], "mentions": {"@type": "ItemList", "url": "https://groods.in/restaurants/hotel-sri-surya-tirupur/#pairings", "name": "Groods meal ideas for Hotel Sri Surya in Tirupur", "numberOfItems": 9, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "First time at Sri Surya", "description": "Bun Parotta + Chicken Gravy"}, {"@type": "ListItem", "position": 2, "name": "A hearty parotta dinner", "description": "Bun Parotta + Mutton Gravy"}, {"@type": "ListItem", "position": 3, "name": "Sunday lunch", "description": "Mutton Biryani + Mutton Chukka"}, {"@type": "ListItem", "position": 4, "name": "For pepper lovers", "description": "Chicken Biryani + Pepper Chicken"}, {"@type": "ListItem", "position": 5, "name": "Family lunch", "description": "Chicken Biryani + Mutton Biryani + Tandoori Chicken"}, {"@type": "ListItem", "position": 6, "name": "A soft dosa for dinner", "description": "Kal Dosa + Chicken Gravy"}, {"@type": "ListItem", "position": 7, "name": "Sides for rice at home", "description": "Pichipotta Nattu Kozhi + Mutton Chukka"}, {"@type": "ListItem", "position": 8, "name": "Biryani with a crunchy bite", "description": "Chicken Biryani + Mutton Kola Urundai"}, {"@type": "ListItem", "position": 9, "name": "Dinner with a sweet finish", "description": "Bun Parotta + Chicken Gravy + Elaneer Payasam"}]}}}
 </script>
@@ -312,6 +337,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </dialog>
 
-<script src="/assets/site.js?v=6"></script>
+<script defer src="/assets/site.js?v=7"></script>
 </body>
 </html>
